@@ -372,14 +372,6 @@
       "https://img.itch.zone/aW1hZ2UvNTUyODM1LzI4OTI5NTkucG5n/347x500/GAAW%2Fb.png"
     ]
   },
-  "https://innovate-industries.itch.io/vapolcomplete": {
-    "iconUrl": "https://img.itch.zone/aW1nLzMxMzc2Nzg2LnBuZw==/32x32%23/pgtV7X.png",
-    "screenshots": [
-      "https://img.itch.zone/aW1hZ2UvMzcyMzIwOC8zMTU1OTM0Mi5wbmc=/347x500/LGK%2BMk.png",
-      "https://img.itch.zone/aW1hZ2UvMzcyMzIwOC8zMTU2MDI2MS5wbmc=/347x500/gnWsy8.png",
-      "https://img.itch.zone/aW1hZ2UvMzcyMzIwOC8zMTU5MzQzNC5wbmc=/347x500/f4YZnr.png"
-    ]
-  },
   "https://ppstudiomty.itch.io/arcade-defender": {
     "iconUrl": "https://img.itch.zone/aW1nLzIzMjgzMzYucG5n/32x32%23/fJSAcH.png",
     "screenshots": [
@@ -551,5 +543,13 @@
   "https://danielmartinez98.itch.io/ai-valet": {
     "iconUrl": "https://img.itch.zone/aW1nLzI1NDU5MjU1LnBuZw==/32x32%23/rbcSHi.png",
     "screenshots": []
+  },
+  "https://dhazard.itch.io/agent-tr8n1": {
+    "iconUrl": "https://img.itch.zone/aW1nLzMyMjM1NDY2LmdpZg==/32x32%23/Tmiy43.gif",
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTMzODE1MC8zMjIzMzgzNS5naWY=/original/LKRmq9.gif",
+      "https://img.itch.zone/aW1hZ2UvNTMzODE1MC8zMjIzMzgzOS5wbmc=/347x500/BOf1M%2B.png",
+      "https://img.itch.zone/aW1hZ2UvNTMzODE1MC8zMjIzMzg1OS5wbmc=/347x500/1mc44g.png"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaPlay } from "react-icons/fa";
-import { getFeaturedGame } from "../data/games";
+import { getFeaturedGame } from "../data/catalog";
 import { formatRelease } from "../data/common";
 import { t } from "../i18n";
 import SectionHeader from "./SectionHeader";
@@ -33,7 +33,7 @@ function FeaturedGame() {
       <div className={styles.card}>
         <div className={styles.media}>
           {!clip ? (
-            <Link to={`/games/${game.slug}`} tabIndex={-1}>
+            <Link to={`/games/${game.id}`} tabIndex={-1}>
               {cover}
             </Link>
           ) : playing ? (
@@ -66,7 +66,7 @@ function FeaturedGame() {
           </span>
           <p className={styles.description}>{t(game.description)}</p>
           <StoreIcons store={game.store} />
-          <Link to={`/games/${game.slug}`} className={buttonStyles.button}>
+          <Link to={`/games/${game.id}`} className={buttonStyles.button}>
             {t({ es: "Ver juego", en: "View game" })}
             <span className={buttonStyles.arrow} aria-hidden="true">
               →

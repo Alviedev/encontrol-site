@@ -3,7 +3,7 @@
 // reached, the existing steam.json is kept so the site still builds.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const GAMES = new URL("../src/data/games.ts", import.meta.url);
+const GAMES = new URL("../src/data/games.json", import.meta.url);
 const OUT = new URL("../src/data/steam.json", import.meta.url);
 const CDN = "https://shared.akamai.steamstatic.com/store_item_assets/";
 const ICON_CDN =
@@ -11,11 +11,10 @@ const ICON_CDN =
 
 const appIds = [
   ...new Set(
-    [
-      ...readFileSync(GAMES, "utf8").matchAll(
-        /store\.steampowered\.com\/app\/(\d+)/g,
-      ),
-    ].map((m) => Number(m[1])),
+    JSON.parse(readFileSync(GAMES, "utf8"))
+      .map((game) => game.store.steam?.match(/\/app\/(\d+)/)?.[1])
+      .filter(Boolean)
+      .map(Number),
   ),
 ];
 

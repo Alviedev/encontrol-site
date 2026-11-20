@@ -4,17 +4,15 @@
 // re-fetches everything. If itch can't be reached, the existing data is kept.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const GAMES = new URL("../src/data/games.ts", import.meta.url);
+const GAMES = new URL("../src/data/games.json", import.meta.url);
 const OUT = new URL("../src/data/itch.json", import.meta.url);
 const MAX_SCREENSHOTS = 3;
 
 const urls = [
   ...new Set(
-    [
-      ...readFileSync(GAMES, "utf8").matchAll(
-        /itch: "(https:\/\/[\w-]+\.itch\.io\/[^"]+)"/g,
-      ),
-    ].map((m) => m[1]),
+    JSON.parse(readFileSync(GAMES, "utf8"))
+      .map((game) => game.store.itch)
+      .filter((url) => /^https:\/\/[\w-]+\.itch\.io\/./.test(url ?? "")),
   ),
 ];
 
@@ -58,7 +56,7 @@ async function main() {
   const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
   const refreshAll = process.argv.includes("--all");
   const todo = refreshAll ? urls : urls.filter((url) => !(url in previous));
-  // Keep known games; drop ones no longer in games.ts
+  // Keep known games; drop ones no longer in games.json
   const data = Object.fromEntries(
     urls.filter((url) => url in previous).map((url) => [url, previous[url]]),
   );

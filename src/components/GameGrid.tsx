@@ -8,7 +8,7 @@ function GameGrid({ games }: { games: Game[] }) {
   return (
     <div className={styles.grid}>
       {games.map((game) => (
-        <Link key={game.slug} to={`/games/${game.slug}`} className={styles.card}>
+        <Link key={game.id} to={`/games/${game.id}`} className={styles.card}>
           <GameCover game={game} className={styles.cover} />
           <span>{game.title}</span>
         </Link>

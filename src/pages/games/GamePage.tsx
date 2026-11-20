@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { games } from "../../data/games";
+import { getGame, getGames } from "../../data/catalog";
 import { formatRelease } from "../../data/common";
 import styles from "./GamePage.module.css";
 import { FaArrowLeft } from "react-icons/fa";
@@ -15,7 +15,7 @@ const notFound = { es: "Juego no encontrado", en: "" };
 
 function GamePage() {
   const { slug } = useParams();
-  const game = games.find((g) => g.slug === slug);
+  const game = getGame(slug);
   usePageMeta(
     game
       ? {
@@ -37,12 +37,10 @@ function GamePage() {
     );
   }
 
-  const relatedGames = games.filter(
+  const relatedGames = getGames().filter(
     (g) =>
-      g.slug !== game.slug &&
-      g.developers.some((dev) =>
-        game.developers.some((d) => d.name === dev.name),
-      ),
+      g.id !== game.id &&
+      g.developers.some((dev) => game.developers.some((d) => d.id === dev.id)),
   );
 
   return (
@@ -64,8 +62,8 @@ function GamePage() {
                 : t({ es: "Desarrollador", en: "" })}
             </h3>
             {game.developers.map((dev) => (
-              <div key={dev.name} className={styles.devRow}>
-                <Link to={`/developers/${dev.slug}`} className={styles.devLink}>
+              <div key={dev.id} className={styles.devRow}>
+                <Link to={`/developers/${dev.id}`} className={styles.devLink}>
                   <DevLogo
                     dev={dev}
                     className={styles.teamLogo}
@@ -81,7 +79,7 @@ function GamePage() {
             <h3>{t({ es: "Disponible en", en: "" })}</h3>
             <StoreIcons store={game.store} />
           </div>
-          <ReportButton type="game" name={game.title} slug={game.slug} />
+          <ReportButton type="game" name={game.title} slug={game.id} />
         </div>
       </div>
 
@@ -104,6 +102,11 @@ function GamePage() {
           <GameGrid games={relatedGames} />
         </div>
       )}
+
+      <p className={styles.seal}>
+        <img src="/support/regioSeal-192.png" alt="" loading="lazy" />
+        {t({ es: "Hecho en Nuevo León", en: "Made in Nuevo León" })}
+      </p>
     </div>
   );
 }

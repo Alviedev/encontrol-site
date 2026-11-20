@@ -1,6 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { developers } from "../../data/developers";
-import { gamesByDev } from "../../data/games";
+import { gamesByDeveloper, getDeveloper } from "../../data/catalog";
 import styles from "./DeveloperPage.module.css";
 import { FaArrowLeft } from "react-icons/fa";
 import SocialIcons from "../../components/SocialIcons";
@@ -13,7 +12,7 @@ const NOT_FOUND = "Desarrollador no encontrado";
 
 function DeveloperPage() {
   const { slug } = useParams();
-  const dev = developers.find((d) => d.slug === slug);
+  const dev = getDeveloper(slug);
   usePageMeta(
     dev
       ? { title: dev.name, description: dev.bio, image: dev.logoUrl }
@@ -31,7 +30,7 @@ function DeveloperPage() {
     );
   }
 
-  const devGames = gamesByDev(dev);
+  const devGames = gamesByDeveloper(dev.id);
 
   return (
     <div className={styles.container}>
@@ -47,7 +46,7 @@ function DeveloperPage() {
           <h1>{dev.name}</h1>
           {dev.bio && <p className={styles.bio}>{dev.bio}</p>}
           <SocialIcons links={dev.links} className={styles.icons} />
-          <ReportButton type="developer" name={dev.name} slug={dev.slug} />
+          <ReportButton type="developer" name={dev.name} slug={dev.id} />
         </div>
       </div>
 

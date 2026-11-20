@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { games } from "../../data/games";
+import { getGames } from "../../data/catalog";
 import { type ReleaseDate, formatRelease } from "../../data/common";
 import styles from "./List.module.css";
 import { Link } from "react-router-dom";
@@ -40,6 +40,7 @@ type SortMode = "random" | "title" | "release";
 
 type ViewMode = "compact" | "poster";
 
+const games = getGames();
 const randomOrder = [...games].sort(() => Math.random() - 0.5);
 
 function savedView(): ViewMode {
@@ -123,7 +124,7 @@ function List() {
               key={game.id}
               className={`${styles.card} ${index % 2 !== 0 ? styles.reverse : ""}`}
             >
-              <Link to={`/games/${game.slug}`} className={styles.imageWrap}>
+              <Link to={`/games/${game.id}`} className={styles.imageWrap}>
                 {view === "compact" ? (
                   <GameCover game={game} />
                 ) : (
@@ -135,7 +136,7 @@ function List() {
                 )}
               </Link>
               <div className={styles.info}>
-                <Link to={`/games/${game.slug}`} className={styles.titleLink}>
+                <Link to={`/games/${game.id}`} className={styles.titleLink}>
                   <h3>{game.title}</h3>
                 </Link>
                 <div className={styles.meta}>
@@ -147,8 +148,8 @@ function List() {
                   <div className={styles.devs}>
                     {game.developers.slice(0, 5).map((dev) => (
                       <Link
-                        key={dev.name}
-                        to={`/developers/${dev.slug}`}
+                        key={dev.id}
+                        to={`/developers/${dev.id}`}
                         className={styles.devLink}
                       >
                         <DevLogo
@@ -161,7 +162,7 @@ function List() {
                     ))}
                     <SocialIcons links={game.developers[0].links} />
                   </div>
-                  <ReportButton type="game" name={game.title} slug={game.slug} />
+                  <ReportButton type="game" name={game.title} slug={game.id} />
                 </div>
               </div>
             </div>

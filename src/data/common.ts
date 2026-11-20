@@ -12,8 +12,9 @@ export type ReleaseDate =
 export type { TeamLinks } from "../components/SocialIcons";
 export type { StoreLinks } from "../components/StoreIcons";
 
+// Stored in developers.json. `id` is permanent and is also the page URL (/developers/<id>).
 export type Developer = {
-  slug: string;
+  id: string;
   name: string;
   logoUrl?: string;
   bio?: string;
@@ -27,19 +28,25 @@ export type GameClip = {
   duration?: number;
 };
 
-export type Game = {
-  id: number;
-  slug: string;
+// Stored in games.json. `id` is permanent and is also the page URL (/games/<id>).
+// Developers are referenced by their id, never copied.
+export type GameRecord = {
+  id: string;
   title: string;
   description: Localized;
   imageUrl: string; // tall
+  developerIds: string[];
+  store: StoreLinks;
+  release: ReleaseDate;
+  clip?: GameClip;
+};
+
+// What the pages get: the record with its developers looked up and Steam/itch data applied
+export type Game = Omit<GameRecord, "developerIds"> & {
+  developers: Developer[];
   capsuleUrl?: string; // wide
   iconUrl?: string; // small square, from Steam or itch
   screenshots?: string[]; // from itch
-  clip?: GameClip;
-  developers: Developer[];
-  store: StoreLinks;
-  release: ReleaseDate;
 };
 
 // "YYYY-MM-DD" parsed as mexican date

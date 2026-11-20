@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { developers } from "../../data/developers";
-import { gamesByDev } from "../../data/games";
+import { gamesByDeveloper, getDevelopers } from "../../data/catalog";
 import styles from "./Developers.module.css";
 import SocialIcons from "../../components/SocialIcons";
 import { useState, useMemo } from "react";
@@ -20,6 +19,7 @@ const intro = {
 
 type SortMode = "random" | "alpha" | "games";
 
+const developers = getDevelopers();
 const randomOrder = [...developers].sort(() => Math.random() - 0.5);
 
 function Developers() {
@@ -34,7 +34,7 @@ function Developers() {
         return [...developers].sort((a, b) => a.name.localeCompare(b.name));
       case "games":
         return [...developers].sort(
-          (a, b) => gamesByDev(b).length - gamesByDev(a).length,
+          (a, b) => gamesByDeveloper(b.id).length - gamesByDeveloper(a.id).length,
         );
     }
   }, [sort]);
@@ -62,11 +62,11 @@ function Developers() {
 
       <div className={styles.list}>
         {sorted.map((dev) => {
-          const devGames = gamesByDev(dev);
+          const devGames = gamesByDeveloper(dev.id);
 
           return (
-            <div key={dev.slug} className={styles.card}>
-              <Link to={`/developers/${dev.slug}`} className={styles.header}>
+            <div key={dev.id} className={styles.card}>
+              <Link to={`/developers/${dev.id}`} className={styles.header}>
                 <DevLogo dev={dev} className={styles.logo} />
                 <h3>{dev.name}</h3>
               </Link>
@@ -74,7 +74,7 @@ function Developers() {
                 <ReportButton
                   type="developer"
                   name={dev.name}
-                  slug={dev.slug}
+                  slug={dev.id}
                 />
               </div>
 
@@ -83,8 +83,8 @@ function Developers() {
                 <div className={styles.gameList}>
                   {devGames.map((g) => (
                     <Link
-                      key={g.slug}
-                      to={`/games/${g.slug}`}
+                      key={g.id}
+                      to={`/games/${g.id}`}
                       className={styles.gameLink}
                     >
                       {g.iconUrl ? (

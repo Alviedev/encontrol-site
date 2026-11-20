@@ -3,14 +3,15 @@
 // the existing bluesky.json is kept so the site still builds.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const DEVS = new URL("../src/data/developers.ts", import.meta.url);
+const DEVS = new URL("../src/data/developers.json", import.meta.url);
 const OUT = new URL("../src/data/bluesky.json", import.meta.url);
 
 const handles = [
   ...new Set(
-    [
-      ...readFileSync(DEVS, "utf8").matchAll(/bsky\.app\/profile\/([^"/?]+)/g),
-    ].map((m) => m[1].toLowerCase()),
+    JSON.parse(readFileSync(DEVS, "utf8"))
+      .map((dev) => dev.links.bluesky?.match(/bsky\.app\/profile\/([^/?]+)/)?.[1])
+      .filter(Boolean)
+      .map((handle) => handle.toLowerCase()),
   ),
 ];
 

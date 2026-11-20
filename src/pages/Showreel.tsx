@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { QRCode } from "react-qr-code";
-import { games } from "../data/games";
+import { getGames } from "../data/catalog";
 import { isReleased } from "../data/common";
 import styles from "./Showreel.module.css";
 import { usePageMeta } from "../meta";
 
-const clips = games
+const clips = getGames()
   .filter((g) => g.clip !== undefined)
   .sort(() => Math.random() - 0.5);
 
@@ -122,7 +122,7 @@ function Showreel() {
         )}
 
         <div className={styles.overlay} ref={overlayRef}>
-          <Link to={`/games/${game.slug}`} className={styles.overlayLink}>
+          <Link to={`/games/${game.id}`} className={styles.overlayLink}>
             <div className={styles.overlayTextGroup}>
               <span className={styles.overlayTitle}>{game.title}</span>
               <span className={styles.overlayDev}>
@@ -135,7 +135,7 @@ function Showreel() {
                 value={
                   game.store.steam
                     ? game.store.steam
-                    : `https://encontrol.dev/games/${game.slug}`
+                    : `https://encontrol.dev/games/${game.id}`
                 }
               />
             </div>
