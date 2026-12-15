@@ -223,7 +223,7 @@ function Home() {
       <FeaturedGame />
       <section className={styles.shelf}>
         <SectionHeader
-          title={t({ es: "Lanzamientos recientes", en: "Recent releases" })}
+          title={t({ es: "Juegos recientes", en: "Recent games" })}
           to="/games"
           linkLabel={t({ es: "Ver todos", en: "View all" })}
         />
