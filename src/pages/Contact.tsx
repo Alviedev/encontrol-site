@@ -188,8 +188,8 @@ function Contact() {
       >
         <p>
           {t({
-            es: "Este sitio está hecho con el trabajo libre de otras personas. Gracias a:",
-            en: "This site is built on other people's free work. Thanks to:",
+            es: "Este sitio fue hecho por personas, para personas, utilizando obras gratis y disponibles. Gracias a:",
+            en: "This site was built by people, for people, using free and available works. Thank you to:",
           })}
         </p>
         <dl className={styles.creditList}>
