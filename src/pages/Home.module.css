@@ -5,7 +5,7 @@
   text-align: center;
   gap: 1.5rem;
   padding-bottom: 2.5rem;
-  border-bottom: 2px solid var(--blue-accent);
+  border-bottom: var(--etched);
   margin-bottom: 2.5rem;
 }
 
@@ -41,12 +41,13 @@
   }
 }
 
+/* Three times the pixel font's size, down to two on very small phones */
 .hero h1 {
-  font-size: 3rem;
+  font-size: 44px;
 }
 @media (max-width: 350px) {
   .hero h1 {
-    font-size: 2rem;
+    font-size: 33px;
   }
 }
 .hero p {
@@ -60,21 +61,7 @@
 }
 
 .section h2 {
-  color: var(--blue-heading);
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--blue-mid);
   margin-top: 2rem;
-}
-
-.discord {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  background-color: var(--blue-mid);
-  border: 2px solid var(--blue-accent);
-  padding: 3rem;
-  margin-bottom: 3rem;
 }
 
 .star {
@@ -88,147 +75,50 @@
     visibility: hidden;
   }
 }
-@media (max-width: 768px) {
-  .discord {
-    display: block;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    background-color: var(--blue-mid);
-    border: 2px solid var(--blue-accent);
-    padding: 3rem;
-    margin-bottom: 3rem;
-  }
-}
-.discordText {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 55ch;
-}
-
-.cardButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  gap: 0.75rem;
-  min-width: 250px;
-  font-family: var(--font-pixel);
-  font-size: 1rem;
-  color: var(--white);
-  padding: 1rem 2rem;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: filter 0.2s;
-}
-
-.cardButton:hover {
-  filter: brightness(0.9);
-  text-decoration: none;
-}
-
-.cardButton svg {
-  font-size: 1.25rem;
-}
-
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 1.25rem;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.stats > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.onlineDot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background-color: #23a55a; /* Discord's "online" green */
-}
-
-.discordButton {
-  background-color: #5865f2;
-  border: 2px solid var(--blue-accent);
-}
-
-.instagramButton {
-  background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
-}
-
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
+  width: 100%;
 }
 
 @media (max-width: 768px) {
   .grid {
-    display: flex;
-    flex-direction: column;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr;
   }
 }
 
+/* Message box: big icon on the left, text beside it, button centered below */
 .card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  border: 2px solid var(--blue-mid);
-  padding: 2rem;
-}
-
-.discordCard {
-  background-image: url(/discord/gradient.png);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border: 2px solid var(--blue-accent);
-  h2 {
-    color: white;
-    padding-bottom: 0.5rem;
-  }
-}
-
-.instagramCard {
-  background-color: rgb(12, 16, 20);
-  border: 2px solid var(--blue-accent);
-  h2 {
-    color: white;
-    padding-bottom: 0.5rem;
-  }
-}
-.card .socialLinks {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.socialLink {
-  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
-  color: var(--white);
-  text-decoration: none;
-  transition: color 0.2s;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 1rem;
 }
 
-.socialLink svg {
-  font-size: 1.25rem;
-  color: var(--blue-accent);
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: left;
 }
 
-.socialLink:hover {
-  color: var(--blue-accent);
-  text-decoration: none;
+.message p {
+  font-size: 1rem;
+}
+
+.discordIcon,
+.instagramIcon {
+  flex-shrink: 0;
+  font-size: 2.5rem;
+}
+
+.discordIcon {
+  color: #5865f2;
+}
+
+.instagramIcon {
+  color: #c13584;
 }

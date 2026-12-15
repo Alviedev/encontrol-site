@@ -3,6 +3,7 @@ import { members } from "../data/team";
 import styles from "./About.module.css";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
+import Window from "../components/Window";
 
 const heading = { es: "Nosotros", en: "" };
 
@@ -13,7 +14,7 @@ function About() {
       <section className="intro">
         <h1>{t(heading)}</h1>
 
-        <h1>¿Dónde nace EnControl?</h1>
+        <h2>¿Dónde nace EnControl?</h2>
         <p>
           Nace cuando se hace la pregunta: “¿Cómo está el desarrollo de juegos
           en Nuevo León?” Se trata, entonces, de juntar a los que están
@@ -24,7 +25,7 @@ function About() {
           de la región .
         </p>
 
-        <h1>Metas de EnControl</h1>
+        <h2>Metas de EnControl</h2>
         <p>
           Elevar la comunidad gamedev regia. Crear un estilo de catálogo de
           personas especializadas. Entonces por ej. Si necesitas alguien de
@@ -43,11 +44,14 @@ function About() {
               to={`/about/${member.user}`}
               className={styles.back}
             >
-              <div className={styles.card}>
-                <h3>{member.name}</h3>
+              <Window
+                title={member.name}
+                titleAs="h3"
+                bodyClassName={styles.card}
+              >
                 <p>{member.user}</p>
                 <img src={member.image} alt={member.name} />
-              </div>
+              </Window>
             </Link>
           ))}
         </div>

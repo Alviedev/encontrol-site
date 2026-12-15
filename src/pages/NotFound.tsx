@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import styles from "./NotFound.module.css";
+import windowStyles from "../components/Window.module.css";
 import { usePageMeta } from "../meta";
 
 function NotFound() {
@@ -9,7 +10,7 @@ function NotFound() {
       <h1>404</h1>
       <p>Estas "Out of bounds" !</p>
       <p>... En otras palabras, esta pagina no existe.</p>
-      <Link to="/" className={styles.link}>
+      <Link to="/" className={windowStyles.button}>
         Volver al inicio
       </Link>
     </div>

@@ -7,6 +7,7 @@ import ReportButton from "../../components/ReportButton";
 import SignupButton from "../../components/SignupButton";
 import ButtonGroup from "../../components/ButtonGroup";
 import DevLogo from "../../components/DevLogo";
+import Window from "../../components/Window";
 import { FaGamepad } from "react-icons/fa";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
@@ -34,7 +35,8 @@ function Developers() {
         return [...developers].sort((a, b) => a.name.localeCompare(b.name));
       case "games":
         return [...developers].sort(
-          (a, b) => gamesByDeveloper(b.id).length - gamesByDeveloper(a.id).length,
+          (a, b) =>
+            gamesByDeveloper(b.id).length - gamesByDeveloper(a.id).length,
         );
     }
   }, [sort]);
@@ -65,20 +67,26 @@ function Developers() {
           const devGames = gamesByDeveloper(dev.id);
 
           return (
-            <div key={dev.id} className={styles.card}>
-              <Link to={`/developers/${dev.id}`} className={styles.header}>
-                <DevLogo dev={dev} className={styles.logo} />
-                <h3>{dev.name}</h3>
-              </Link>
-              <div className={styles.report}>
-                <ReportButton
-                  type="developer"
-                  name={dev.name}
-                  slug={dev.id}
-                />
+            <Window
+              key={dev.id}
+              title={<Link to={`/developers/${dev.id}`}>{dev.name}</Link>}
+              label={dev.name}
+              titleAs="h3"
+              bodyClassName={styles.card}
+            >
+              <div className={styles.header}>
+                <Link to={`/developers/${dev.id}`} tabIndex={-1}>
+                  <DevLogo dev={dev} className={styles.logo} />
+                </Link>
+                <SocialIcons links={dev.links} />
+                <div className={styles.report}>
+                  <ReportButton
+                    type="developer"
+                    name={dev.name}
+                    slug={dev.id}
+                  />
+                </div>
               </div>
-
-              <SocialIcons links={dev.links} />
               {devGames.length > 0 && (
                 <div className={styles.gameList}>
                   {devGames.map((g) => (
@@ -101,7 +109,7 @@ function Developers() {
                   ))}
                 </div>
               )}
-            </div>
+            </Window>
           );
         })}
       </div>

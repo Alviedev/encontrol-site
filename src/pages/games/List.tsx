@@ -10,6 +10,7 @@ import SignupButton from "../../components/SignupButton";
 import ButtonGroup from "../../components/ButtonGroup";
 import DevLogo from "../../components/DevLogo";
 import GameCover from "../../components/GameCover";
+import Window from "../../components/Window";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
@@ -119,51 +120,73 @@ function List() {
         className={`${styles.list} ${view === "compact" ? styles.compact : ""}`}
       >
         {sorted.map((game, index) => {
-          return (
+          const link = `/games/${game.id}`;
+          const image = (
+            <Link to={link} className={styles.imageWrap}>
+              {view === "compact" ? (
+                <GameCover game={game} />
+              ) : (
+                <img
+                  src={game.imageUrl}
+                  alt={game.title}
+                  className={styles.image}
+                />
+              )}
+            </Link>
+          );
+          const details = (
+            <>
+              <div className={styles.meta}>
+                <span>{formatRelease(game.release)}</span>
+                <StoreIcons store={game.store} />
+              </div>
+              <p>{t(game.description)}</p>
+              <div className={styles.footer}>
+                <div className={styles.devs}>
+                  {game.developers.slice(0, 5).map((dev) => (
+                    <Link
+                      key={dev.id}
+                      to={`/developers/${dev.id}`}
+                      className={styles.devLink}
+                    >
+                      <DevLogo
+                        dev={dev}
+                        className={styles.teamLogo}
+                        initial={false}
+                      />
+                      {dev.name}
+                    </Link>
+                  ))}
+                  <SocialIcons links={game.developers[0].links} />
+                </div>
+                <ReportButton type="game" name={game.title} slug={game.id} />
+              </div>
+            </>
+          );
+
+          // Compact: one window per game, the title in its title bar
+          return view === "compact" ? (
+            <Window
+              key={game.id}
+              title={<Link to={link}>{game.title}</Link>}
+              label={game.title}
+              titleAs="h3"
+              bodyClassName={styles.card}
+            >
+              {image}
+              <div className={styles.info}>{details}</div>
+            </Window>
+          ) : (
             <div
               key={game.id}
               className={`${styles.card} ${index % 2 !== 0 ? styles.reverse : ""}`}
             >
-              <Link to={`/games/${game.id}`} className={styles.imageWrap}>
-                {view === "compact" ? (
-                  <GameCover game={game} />
-                ) : (
-                  <img
-                    src={game.imageUrl}
-                    alt={game.title}
-                    className={styles.image}
-                  />
-                )}
-              </Link>
+              {image}
               <div className={styles.info}>
-                <Link to={`/games/${game.id}`} className={styles.titleLink}>
+                <Link to={link} className={styles.titleLink}>
                   <h3>{game.title}</h3>
                 </Link>
-                <div className={styles.meta}>
-                  <span>{formatRelease(game.release)}</span>
-                  <StoreIcons store={game.store} />
-                </div>
-                <p>{t(game.description)}</p>
-                <div className={styles.footer}>
-                  <div className={styles.devs}>
-                    {game.developers.slice(0, 5).map((dev) => (
-                      <Link
-                        key={dev.id}
-                        to={`/developers/${dev.id}`}
-                        className={styles.devLink}
-                      >
-                        <DevLogo
-                          dev={dev}
-                          className={styles.teamLogo}
-                          initial={false}
-                        />
-                        {dev.name}
-                      </Link>
-                    ))}
-                    <SocialIcons links={game.developers[0].links} />
-                  </div>
-                  <ReportButton type="game" name={game.title} slug={game.id} />
-                </div>
+                {details}
               </div>
             </div>
           );

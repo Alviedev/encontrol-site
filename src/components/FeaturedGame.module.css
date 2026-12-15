@@ -8,8 +8,6 @@
 .card {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  border: 2px solid var(--blue-accent);
-  background-color: var(--blue-darker);
 }
 
 @media (max-width: 900px) {
@@ -26,6 +24,10 @@
   align-self: stretch;
   overflow: hidden;
   background-color: #000;
+  margin: 2px;
+  box-shadow:
+    -1px -1px 0 #808080,
+    1px 1px 0 #ffffff;
 }
 
 .clip,
@@ -59,18 +61,19 @@
   padding-left: 0.3rem; /* the triangle looks centered when nudged right */
   font-size: 1.75rem;
   color: var(--white);
-  background-color: rgba(26, 26, 46, 0.8); /* --blue-dark */
-  border: 2px solid var(--blue-accent);
+  color: #000000;
+  background-color: #c0c0c0;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
   transform: translate(-50%, -50%);
-  transition:
-    background-color 0.15s,
-    transform 0.15s;
 }
 
 .play:hover .playIcon,
 .play:focus-visible .playIcon {
-  background-color: var(--blue-accent);
-  transform: translate(-50%, -50%) scale(1.1);
+  color: #000080;
 }
 
 .info {
@@ -101,4 +104,9 @@
   -webkit-line-clamp: 5;
   line-clamp: 5;
   overflow: hidden;
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: auto;
 }

@@ -4,38 +4,18 @@
   gap: 1.5rem;
 }
 
-/* Logo + name on top (report flag in the corner), links and games below */
+/* Logo + links on top (report flag on the right), games below */
 .card {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  border: 2px solid var(--blue-accent);
-  padding: 1.25rem;
-  background-color: var(--blue-darker);
-  transition: border-color 0.2s;
-}
-
-.card:hover {
-  border-color: var(--white);
+  padding: 1rem;
 }
 
 .header {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding-right: 2.5rem;
-  color: var(--white);
-  text-decoration: none;
-}
-
-.header:hover {
-  color: var(--blue-heading);
-  text-decoration: none;
-}
-
-.header h3 {
-  font-size: 1.1rem;
 }
 
 /* Used for both the image and the initial-letter default */
@@ -55,9 +35,8 @@
 }
 
 .report {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
+  margin-left: auto;
+  align-self: flex-start;
 }
 
 /* Capped at about six games so prolific devs don't stretch their whole row; the rest scroll */
@@ -70,8 +49,7 @@
   max-height: 12.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--blue-accent) transparent;
+  scrollbar-color: #808080 #dfdfdf;
 }
 
 /* One game per line icon + title */

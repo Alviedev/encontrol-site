@@ -1,9 +1,10 @@
 import styles from "./Contact.module.css";
-import { DISCORD_INVITE, INSTAGRAM_URL } from "../data/socials";
+import { BLUESKY_URL, DISCORD_INVITE, INSTAGRAM_URL } from "../data/socials";
 import { FaInstagram, FaEnvelope } from "react-icons/fa";
 import { FaBluesky, FaDiscord } from "react-icons/fa6";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
+import Window from "../components/Window";
 
 const heading = { es: "Contacto", en: "" };
 
@@ -17,8 +18,12 @@ function Contact() {
       </section>
 
       <div className={styles.grid}>
-        <section className={styles.card}>
-          <h2>Redes sociales</h2>
+        <Window
+          as="section"
+          title="Redes sociales"
+          titleAs="h2"
+          bodyClassName={styles.card}
+        >
           <p>Síguenos para estar al tanto de novedades, eventos y más.</p>
           <div className={styles.socialLinks}>
             <a
@@ -31,7 +36,7 @@ function Contact() {
               <span>Instagram</span>
             </a>
             <a
-              href="https://bsky.app/profile/encontrol.dev"
+              href={BLUESKY_URL}
               target="_blank"
               rel="noreferrer"
               className={styles.socialLink}
@@ -40,15 +45,19 @@ function Contact() {
               <span>Bluesky</span>
             </a>
           </div>
-        </section>
+        </Window>
 
-        <section className={styles.card}>
-          <h2>Contacto directo</h2>
+        <Window
+          as="section"
+          title="Contacto directo"
+          titleAs="h2"
+          bodyClassName={styles.card}
+        >
           <p>
             Para una comunicacion mas directa, favor de mandarnos un correo o
             mensaje en discord.
           </p>
-          <a href="mailto:contact@encontrol.dev" className={styles.emailLink}>
+          <a href="mailto:contact@encontrol.dev" className={styles.socialLink}>
             <FaEnvelope />
             <span>contact@encontrol.dev</span>
           </a>
@@ -61,7 +70,7 @@ function Contact() {
             <FaDiscord />
             Unirse al servidor
           </a>
-        </section>
+        </Window>
       </div>
     </div>
   );

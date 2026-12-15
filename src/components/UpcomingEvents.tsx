@@ -7,8 +7,10 @@ import {
 } from "../data/events";
 import styles from "./UpcomingEvents.module.css";
 import SectionHeader from "./SectionHeader";
-import buttonStyles from "./ArrowButton.module.css";
+import Window from "./Window";
+import windowStyles from "./Window.module.css";
 import { t } from "../i18n";
+import NextMeetup from "./NextMeetup";
 
 const upcoming = events.filter((e) => !isPast(e));
 
@@ -16,8 +18,6 @@ export const PAST_EVENTS_ID = "past-events";
 
 function UpcomingEvents() {
   const onEventsPage = useLocation().pathname === "/events";
-
-  if (upcoming.length === 0) return null;
 
   return (
     <section className={styles.section}>
@@ -43,43 +43,47 @@ function UpcomingEvents() {
             : undefined
         }
       />
-      <div className={styles.grid}>
-        {upcoming.map((event) => (
-          <div key={event.title} className={styles.card}>
-            {event.imageUrl && (
-              <img
-                src={event.imageUrl}
-                alt={event.title}
-                className={styles.image}
-              />
-            )}
-            <div className={styles.info}>
-              <span className={styles.date}>{formatEventDate(event)}</span>
-              <h3>{event.title}</h3>
-              <span className={styles.location}>
-                {formatLocation(event.location)}
-              </span>
-              <p>{event.description}</p>
-              {event.registerUrl && (
-                <a
-                  href={event.registerUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={buttonStyles.button}
-                >
-                  {t({
-                    es: "Regístrate",
-                    en: "Sign up",
-                  })}
-                  <span className={buttonStyles.arrow} aria-hidden="true">
-                    →
-                  </span>
-                </a>
+      <NextMeetup />
+      {upcoming.length > 0 && (
+        <div className={styles.grid}>
+          {upcoming.map((event) => (
+            <Window
+              key={event.title}
+              title={event.title}
+              titleAs="h3"
+              bodyClassName={styles.card}
+            >
+              {event.imageUrl && (
+                <img
+                  src={event.imageUrl}
+                  alt={event.title}
+                  className={styles.image}
+                />
               )}
-            </div>
-          </div>
-        ))}
-      </div>
+              <div className={styles.info}>
+                <span className={styles.date}>{formatEventDate(event)}</span>
+                <span className={styles.location}>
+                  {formatLocation(event.location)}
+                </span>
+                <p>{event.description}</p>
+                {event.registerUrl && (
+                  <a
+                    href={event.registerUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${windowStyles.button} ${styles.button}`}
+                  >
+                    {t({
+                      es: "Regístrate",
+                      en: "Sign up",
+                    })}
+                  </a>
+                )}
+              </div>
+            </Window>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

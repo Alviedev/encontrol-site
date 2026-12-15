@@ -1,11 +1,14 @@
 import { useParams, Link } from "react-router-dom";
 import { gamesByDeveloper, getDeveloper } from "../../data/catalog";
 import styles from "./DeveloperPage.module.css";
-import { FaArrowLeft } from "react-icons/fa";
+import detail from "../Detail.module.css";
+import windowStyles from "../../components/Window.module.css";
+import Window from "../../components/Window";
 import SocialIcons from "../../components/SocialIcons";
 import ReportButton from "../../components/ReportButton";
 import DevLogo from "../../components/DevLogo";
 import GameGrid from "../../components/GameGrid";
+import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
 const NOT_FOUND = "Desarrollador no encontrado";
@@ -19,13 +22,17 @@ function DeveloperPage() {
       : { title: NOT_FOUND, noindex: true },
   );
 
+  const back = (
+    <Link to="/developers" className={`${windowStyles.button} ${detail.back}`}>
+      ← Volver a desarrolladores
+    </Link>
+  );
+
   if (!dev) {
     return (
-      <div className={styles.notFound}>
+      <div className={detail.notFound}>
         <h1>{NOT_FOUND}</h1>
-        <Link to="/developers" className={styles.back}>
-          <FaArrowLeft /> Volver a desarrolladores
-        </Link>
+        {back}
       </div>
     );
   }
@@ -33,27 +40,36 @@ function DeveloperPage() {
   const devGames = gamesByDeveloper(dev.id);
 
   return (
-    <div className={styles.container}>
-      <Link to="/developers" className={styles.back}>
-        <FaArrowLeft /> Volver a desarrolladores
-      </Link>
+    <div className={detail.container}>
+      {back}
 
-      <div className={styles.hero}>
-        <div className={styles.logoWrap}>
-          <DevLogo dev={dev} className={styles.logo} />
-        </div>
-        <div className={styles.heroInfo}>
-          <h1>{dev.name}</h1>
-          {dev.bio && <p className={styles.bio}>{dev.bio}</p>}
-          <SocialIcons links={dev.links} className={styles.icons} />
+      <Window
+        title={dev.name}
+        titleAs="h1"
+        className={detail.window}
+        bodyClassName={detail.body}
+        status={[
+          devGames.length === 1
+            ? t({ es: "1 juego", en: "1 game" })
+            : t({
+                es: `${devGames.length} juegos`,
+                en: `${devGames.length} games`,
+              }),
+        ]}
+      >
+        <DevLogo dev={dev} className={`${detail.picture} ${styles.logo}`} />
+        <div className={detail.info}>
+          {dev.bio && <p>{dev.bio}</p>}
+          <SocialIcons links={dev.links} />
           <ReportButton type="developer" name={dev.name} slug={dev.id} />
         </div>
-      </div>
+      </Window>
 
       {devGames.length > 0 && (
-        <div className={styles.games}>
+        <section className={styles.games}>
+          <h2>{t({ es: "Juegos", en: "Games" })}</h2>
           <GameGrid games={devGames} />
-        </div>
+        </section>
       )}
     </div>
   );

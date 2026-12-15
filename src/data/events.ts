@@ -224,7 +224,7 @@ export const events: Event[] = [
   {
     title: "Meetup (014)",
     description: "Ven a una edicion identificadora en el TEC!",
-    date: "2026-09-29",
+    date: "2026-09-26",
     time: "4-8pm",
     location: {
       type: "inperson",
@@ -233,6 +233,19 @@ export const events: Event[] = [
     },
     imageUrl: "/events/Meetup14_poster.jpg",
     registerUrl: "https://forms.gle/ASF55CzTCVEcarLK8",
+  },
+  {
+    title: "Meetup (015)",
+    description:
+      "Cerramos el año en la Facultad XP! Open mic, networking y más, con una presentación de apertura de Xsolla.",
+    date: "2026-12-12",
+    time: "1-6pm",
+    location: {
+      type: "inperson",
+      venue: "XP Facultad de Videojuegos, Degollado Sur 708, Centro",
+      city: "Monterrey, NL",
+    },
+    imageUrl: "/events/Meetup15_poster.jpg",
   },
   {
     title: "EnControl Showcase!",
@@ -269,4 +282,42 @@ export function formatLocation(location: EventLocation): string {
     case "inperson":
       return `${location.venue} · ${location.city}`;
   }
+}
+
+// Meetups are meant to happen every two months
+export const MEETUP_EVERY_MONTHS = 2;
+
+// When the next meetup is: its real date once it's in the list above,
+// otherwise roughly two months after the last one
+export function nextMeetup(now = new Date()) {
+  const meetups = events
+    .filter((e) => /^meetup/i.test(e.title) && isoDate.test(e.date))
+    .map((e) => ({ event: e, date: parseDate(e.date) }))
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+  const today = new Date(now);
+  today.setHours(0, 0, 0, 0);
+
+  const upcoming = meetups.find((m) => m.date >= today);
+  const last = meetups.filter((m) => m.date < today).at(-1);
+  if (!last) return undefined;
+
+  const estimate = new Date(last.date);
+  estimate.setMonth(estimate.getMonth() + MEETUP_EVERY_MONTHS);
+  const date = upcoming?.date ?? estimate;
+
+  const span = date.getTime() - last.date.getTime();
+  const progress = Math.min(
+    1,
+    Math.max(0, (now.getTime() - last.date.getTime()) / span),
+  );
+  const daysLeft = Math.ceil((date.getTime() - today.getTime()) / 86_400_000);
+
+  return {
+    last: last.event,
+    next: upcoming?.event,
+    date,
+    exact: !!upcoming,
+    progress,
+    daysLeft,
+  };
 }

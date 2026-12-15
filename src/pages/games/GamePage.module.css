@@ -1,161 +1,43 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.back:hover {
-  color: var(--white);
-  text-decoration: none;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-}
-
-.image {
-  width: 100%;
-  object-fit: contain;
-  border: 2px solid var(--blue-accent);
-}
-
-.heroInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.teamLogo {
-  height: 60px;
-  width: auto;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
-.heroInfo h1 {
-  font-size: 2rem;
-}
-
-.release {
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
-  color: var(--blue-accent);
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--blue-mid);
-}
-
-.section h3 {
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.notFound {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  gap: 2rem;
-}
-
-@media (max-width: 768px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
-.teamRow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.teamLogo {
-  height: 60px;
-  width: auto;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
-.circle {
-  clip-path: circle();
-}
-
-.teamName {
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
-  color: var(--white);
-}
-
 .devRow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.related {
-  margin-top: 4rem;
-  padding-top: 2rem;
-  border-top: 2px solid var(--blue-accent);
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.related h2 {
-  font-size: 1.25rem;
 }
 
 .devLink {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
-  color: var(--white);
-  text-decoration: none;
-  transition: color 0.2s;
+  font-weight: 700;
+  color: #000080;
+  text-decoration: underline;
 }
 
-.devLink:hover {
-  color: var(--blue-accent);
+.teamLogo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .clip {
-  width: 100%;
   aspect-ratio: 16 / 9;
-  border: 2px solid var(--blue-accent);
+  padding: 2px;
 }
 
 .clipVideo {
+  display: block;
   width: 100%;
   height: 100%;
   border: none;
-  display: block;
+}
+
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .seal {
@@ -163,9 +45,9 @@
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
-  text-align: center;
   max-width: none;
   margin-top: 2rem;
+  text-align: center;
   font-family: var(--font-pixel);
   font-size: 0.55rem;
   color: var(--text-muted);

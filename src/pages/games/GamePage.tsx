@@ -2,7 +2,9 @@ import { useParams, Link } from "react-router-dom";
 import { getGame, getGames } from "../../data/catalog";
 import { formatRelease } from "../../data/common";
 import styles from "./GamePage.module.css";
-import { FaArrowLeft } from "react-icons/fa";
+import detail from "../Detail.module.css";
+import windowStyles from "../../components/Window.module.css";
+import Window from "../../components/Window";
 import SocialIcons from "../../components/SocialIcons";
 import StoreIcons from "../../components/StoreIcons";
 import ReportButton from "../../components/ReportButton";
@@ -26,13 +28,17 @@ function GamePage() {
       : { title: t(notFound), noindex: true },
   );
 
+  const back = (
+    <Link to="/games" className={`${windowStyles.button} ${detail.back}`}>
+      ← {t({ es: "Volver a la lista", en: "" })}
+    </Link>
+  );
+
   if (!game) {
     return (
-      <div className={styles.notFound}>
+      <div className={detail.notFound}>
         <h1>{t(notFound)}</h1>
-        <Link to="/games" className={styles.back}>
-          <FaArrowLeft /> {t({ es: "Volver a la lista", en: "" })}
-        </Link>
+        {back}
       </div>
     );
   }
@@ -44,23 +50,28 @@ function GamePage() {
   );
 
   return (
-    <div className={styles.container}>
-      <Link to="/games" className={styles.back}>
-        <FaArrowLeft /> {t({ es: "Volver a la lista", en: "" })}
-      </Link>
+    <div className={detail.container}>
+      {back}
 
-      <div className={styles.hero}>
-        <img src={game.imageUrl} alt={game.title} className={styles.image} />
-        <div className={styles.heroInfo}>
-          <h1>{game.title}</h1>
-          <p className={styles.release}>{formatRelease(game.release)}</p>
+      <Window
+        title={game.title}
+        titleAs="h1"
+        className={detail.window}
+        bodyClassName={detail.body}
+        status={[
+          formatRelease(game.release),
+          game.developers.map((dev) => dev.name).join(", "),
+        ]}
+      >
+        <img src={game.imageUrl} alt={game.title} className={detail.picture} />
+        <div className={detail.info}>
           <p>{t(game.description)}</p>
-          <div className={styles.section}>
-            <h3>
+          <fieldset>
+            <legend>
               {game.developers.length > 1
                 ? t({ es: "Desarrolladores", en: "" })
                 : t({ es: "Desarrollador", en: "" })}
-            </h3>
+            </legend>
             {game.developers.map((dev) => (
               <div key={dev.id} className={styles.devRow}>
                 <Link to={`/developers/${dev.id}`} className={styles.devLink}>
@@ -74,33 +85,34 @@ function GamePage() {
                 <SocialIcons links={dev.links} />
               </div>
             ))}
-          </div>
-          <div className={styles.section}>
-            <h3>{t({ es: "Disponible en", en: "" })}</h3>
+          </fieldset>
+          <fieldset>
+            <legend>{t({ es: "Disponible en", en: "" })}</legend>
             <StoreIcons store={game.store} />
-          </div>
+          </fieldset>
           <ReportButton type="game" name={game.title} slug={game.id} />
         </div>
-      </div>
+      </Window>
 
-      {game.clip && (
-        <div className={styles.clip}>
-          {game.clip.type === "youtube" && (
-            <iframe
-              className={styles.clipVideo}
-              src={game.clip.url.replace("?autoplay=1&mute=1", "?mute=1")}
-              allow="fullscreen"
-              allowFullScreen
-            />
-          )}
-        </div>
+      {game.clip?.type === "youtube" && (
+        <Window
+          title={`${t({ es: "Tráiler", en: "Trailer" })}: ${game.title}`}
+          bodyClassName={styles.clip}
+        >
+          <iframe
+            className={styles.clipVideo}
+            src={game.clip.url.replace("?autoplay=1&mute=1", "?mute=1")}
+            allow="fullscreen"
+            allowFullScreen
+          />
+        </Window>
       )}
 
       {relatedGames.length > 0 && (
-        <div className={styles.related}>
+        <section className={styles.related}>
           <h2>{t({ es: "Más juegos de este desarrollador", en: "" })}</h2>
           <GameGrid games={relatedGames} />
-        </div>
+        </section>
       )}
 
       <p className={styles.seal}>

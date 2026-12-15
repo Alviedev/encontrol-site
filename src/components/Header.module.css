@@ -1,110 +1,74 @@
+/* A gray toolbar across the top of the page, raised from the page like a window edge */
 .header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--blue-dark);
-  border-bottom: 2px solid var(--blue-accent);
-  padding: 0.6rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 3px 1rem;
+  background-color: silver;
+  box-shadow:
+    inset 0 -1px #0a0a0a,
+    inset 0 -2px grey,
+    inset 0 1px #ffffff;
+  color: #000000;
 }
 
 .logo img {
-  height: 44px;
-  width: 44px;
+  display: block;
+  height: 36px;
+  width: 36px;
   object-fit: contain;
   image-rendering: pixelated;
-  display: block;
 }
 
 .nav {
   display: flex;
-  gap: 0.25rem;
   align-items: center;
+  gap: 2px;
 }
 
-.link {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--text-muted);
+/* A little more room than menu-bar words; 11px keeps 98.css's pixel font */
+.link.link {
+  padding: 4px 10px;
+  font-family: "Pixelated MS Sans Serif", Arial;
+  font-size: 11px;
   text-decoration: none;
-  padding: 0.4rem 0.9rem;
-  border-bottom: 2px solid transparent;
-  transition:
-    color 0.2s,
-    background-color 0.2s;
+  color: #000000;
 }
 
-.link:hover {
-  color: var(--white);
-  background-color: var(--blue-mid);
+.link.link:hover {
   text-decoration: none;
 }
 
-/* Current page */
-.link.active {
-  color: var(--white);
-  border-bottom-color: var(--blue-accent);
+/* Current page: stays pushed in */
+.link.link.current {
+  background-color: #dfdfdf;
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px grey;
 }
 
-/* Language switcher, styled like the nav links */
-.lang {
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  cursor: pointer;
-  text-align: left;
+/* Etched line between the pages and the language switch */
+.divider {
+  align-self: stretch;
+  margin: 2px 6px;
+  border-left: 1px solid grey;
+  border-right: 1px solid #ffffff;
 }
 
-.hamburger {
+.mobile {
   display: none;
-  background: none;
-  border: none;
-  color: var(--white);
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: 0.5rem;
 }
 
 @media (max-width: 768px) {
-  /* Language switcher, styled like the nav links */
-  .lang {
-    background: none;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  .hamburger {
-    display: block;
-  }
-
   .nav {
     display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    width: 100%;
-    padding: 0.5rem 0;
   }
 
-  .navOpen {
-    display: flex;
-  }
-
-  .link {
-    padding: 0.75rem 0.5rem;
-    border-bottom: 1px solid var(--blue-mid);
-  }
-
-  .link.active {
-    border-bottom-color: var(--blue-mid);
-    box-shadow: inset 3px 0 0 var(--blue-accent);
+  .mobile {
+    display: block;
   }
 }

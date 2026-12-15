@@ -3,9 +3,6 @@
 }
 
 .pastSection h2 {
-  color: var(--blue-heading);
-  border-bottom: 1px solid var(--blue-mid);
-  padding-bottom: 0.5rem;
   margin-bottom: 2rem;
   margin-top: 2rem;
 }
@@ -34,31 +31,29 @@
 .card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* equal halves whatever is inside, so the line stays in the middle */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 4rem;
   padding: 2rem 0;
 }
 
+/* Square marker on the line: an empty gray box until scrolled past, then filled navy */
 .dot {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background-color: var(--blue-accent);
-  transform: translate(-50%, -50%) scale(0.5);
-  transition: transform 0.3s ease-out;
+  width: 14px;
+  height: 14px;
+  background-color: silver;
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px grey;
+  outline: 1px solid #0a0a0a;
+  transform: translate(-50%, -50%);
 }
 
 .dot.reached {
-  transform: translate(-50%, -50%) scale(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot {
-    transition: none;
-  }
+  background-color: navy;
 }
 
 .card.reverse {
@@ -81,25 +76,13 @@
 }
 
 .cardInfo {
-  padding: 1.5rem 2.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
   direction: ltr;
+  align-self: center;
 }
 
-.date {
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
-  color: var(--blue-accent);
-  line-height: 1.8;
-}
-
-.location {
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
-  color: var(--text-muted);
+.cardBody {
+  padding: 0.75rem 1rem;
+  text-align: left;
 }
 
 @media (max-width: 768px) {
@@ -110,7 +93,7 @@
   }
 
   .card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     padding-left: 2.5rem;
   }
@@ -122,32 +105,6 @@
   .imageWrap {
     justify-self: start;
   }
-
-  .cardInfo {
-    padding: 1.5rem;
-  }
-}
-
-.pastHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 2rem;
-}
-
-.sortButton {
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
-  background: none;
-  border: 1px solid var(--blue-accent);
-  color: var(--white);
-  padding: 0.4rem 0.75rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.sortButton:hover {
-  background-color: var(--blue-accent);
 }
 
 .intro {

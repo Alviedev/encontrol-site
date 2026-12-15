@@ -1,6 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import ReactDOM from "react-dom/client";
+import "98.css/dist/98.css";
 import "./style.css";
 import { basename, lang, redirectToPreferredLang } from "./i18n";
 

@@ -18,20 +18,15 @@
 }
 
 .card {
-  border: 2px solid var(--blue-accent);
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s;
-}
-
-.card:hover {
-  border-color: var(--white);
 }
 
 .image {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  display: block;
 }
 
 .info {
@@ -40,7 +35,11 @@
   flex-direction: column;
   gap: 0.75rem;
   flex: 1;
-  background-color: var(--blue-darker);
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .date {

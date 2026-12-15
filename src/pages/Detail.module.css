@@ -1,0 +1,79 @@
+/* Shared by the game and developer pages: a button back to the list, then one big
+   window with a picture on the left and the details on the right */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.container > * {
+  width: 100%;
+}
+
+.container > .back {
+  width: auto;
+}
+
+/* The page's name is in the title bar, so make that one a little bigger */
+.window.window :global(.title-bar) {
+  padding: 4px 3px 4px 6px;
+}
+
+.window.window :global(.title-bar-text) {
+  font-size: 22px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1rem;
+}
+
+/* Sunken frame around the picture */
+.picture {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  background-color: #000000;
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px grey,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+  padding: 2px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info p {
+  max-width: none;
+}
+
+.info fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+}

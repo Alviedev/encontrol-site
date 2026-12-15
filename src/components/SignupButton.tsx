@@ -1,5 +1,7 @@
 import { useState } from "react";
 import styles from "./SignupButton.module.css";
+import Dialog from "./Dialog";
+import windowStyles from "./Window.module.css";
 
 const WORKER_URL = "https://helloworld.alvie-dev.workers.dev";
 
@@ -86,135 +88,134 @@ function SignupButton({ type, label }: Props) {
     }
   }
 
+  const close = () => {
+    setOpen(false);
+    setStatus("idle");
+  };
+
   return (
-    <span className={styles.wrapper}>
-      <button className={styles.trigger} onClick={() => setOpen(true)}>
+    <>
+      <button
+        className={`${windowStyles.button} ${styles.trigger}`}
+        onClick={() => setOpen(true)}
+      >
         {label}
       </button>
 
       {open && (
-        <div className={styles.modal}>
-          <div className={styles.modalInner}>
-            <h3>
-              {type === "game"
-                ? "Agrega tu juego"
-                : "Agrégate como desarrollador"}
-            </h3>
-            <p>
-              Cuéntanos los detalles y un admin lo agregará al sitio. Te
-              contactaremos si hace falta algo más.
-            </p>
-
-            <label className={styles.field}>
-              {type === "game" ? "Nombre del juego" : "Nombre del estudio"}
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-
-            {type === "game" && (
-              <label className={styles.field}>
-                Desarrollador(es) / estudio
-                <input
-                  type="text"
-                  value={team}
-                  onChange={(e) => setTeam(e.target.value)}
-                />
-              </label>
-            )}
-
-            <label className={styles.field}>
-              Links ({type === "game" ? "Steam, " : ""}sitio web, redes
-              sociales...)
-              <textarea
-                className={styles.links}
-                value={links}
-                onChange={(e) => setLinks(e.target.value)}
-                placeholder={"Uno por línea"}
-              />
-            </label>
-
-            {type === "game" && hasSteam && (
-              <p className={styles.autoNote}>
-                Vimos tu link de Steam: la descripción, imagen y fecha de
-                lanzamiento se toman de ahí automáticamente.
-              </p>
-            )}
-
-            {releaseNeeded && (
-              <label className={styles.field}>
-                Fecha de lanzamiento (o "TBD")
-                <input
-                  type="text"
-                  value={release}
-                  onChange={(e) => setRelease(e.target.value)}
-                  placeholder="Q2 2026, TBD, etc."
-                />
-              </label>
-            )}
-
-            {type === "developer" && (
-              <label className={styles.field}>
-                Logo o ícono (link a una imagen)
-                <input
-                  type="text"
-                  value={logo}
-                  onChange={(e) => setLogo(e.target.value)}
-                  placeholder="Si tienes Bluesky, usamos tu foto de perfil automáticamente"
-                />
-              </label>
-            )}
-
-            {(type === "developer" || descriptionNeeded) && (
-              <label className={styles.field}>
-                {type === "game" ? "Descripción" : "Sobre ti / tu estudio"}
-                <textarea
-                  className={styles.notes}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                />
-              </label>
-            )}
-
-            <label className={styles.field}>
-              Contacto (correo o usuario de Discord)
-              <input
-                type="text"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-              />
-            </label>
-
-            <div className={styles.actions}>
-              <button
-                className={styles.cancel}
-                onClick={() => {
-                  setOpen(false);
-                  setStatus("idle");
-                }}
-              >
+        <Dialog
+          title={
+            type === "game" ? "Agrega tu juego" : "Agrégate como desarrollador"
+          }
+          onClose={close}
+          actions={
+            <>
+              <button className={windowStyles.button} onClick={close}>
                 Cancelar
               </button>
               <button
-                className={styles.submit}
+                className={windowStyles.button}
                 onClick={handleSubmit}
                 disabled={!canSubmit || status === "sending"}
               >
                 {status === "sending"
                   ? "Enviando..."
                   : status === "sent"
-                    ? "Enviado!"
+                    ? "¡Enviado!"
                     : status === "error"
                       ? "Error, intenta de nuevo"
                       : "Enviar"}
               </button>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+        >
+          <p>
+            Cuéntanos los detalles y un admin lo agregará al sitio. Te
+            contactaremos si hace falta algo más.
+          </p>
+
+          <label className="field-row-stacked">
+            {type === "game" ? "Nombre del juego" : "Nombre del estudio"}
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+
+          {type === "game" && (
+            <label className="field-row-stacked">
+              Desarrollador(es) / estudio
+              <input
+                type="text"
+                value={team}
+                onChange={(e) => setTeam(e.target.value)}
+              />
+            </label>
+          )}
+
+          <label className="field-row-stacked">
+            Links ({type === "game" ? "Steam, " : ""}sitio web, redes
+            sociales...)
+            <textarea
+              value={links}
+              onChange={(e) => setLinks(e.target.value)}
+              placeholder="Uno por línea"
+            />
+          </label>
+
+          {type === "game" && hasSteam && (
+            <p>
+              Vimos tu link de Steam: la descripción, imagen y fecha de
+              lanzamiento se toman de ahí automáticamente.
+            </p>
+          )}
+
+          {releaseNeeded && (
+            <label className="field-row-stacked">
+              Fecha de lanzamiento (o "TBD")
+              <input
+                type="text"
+                value={release}
+                onChange={(e) => setRelease(e.target.value)}
+                placeholder="Q2 2026, TBD, etc."
+              />
+            </label>
+          )}
+
+          {type === "developer" && (
+            <label className="field-row-stacked">
+              Logo o ícono (link a una imagen)
+              <input
+                type="text"
+                value={logo}
+                onChange={(e) => setLogo(e.target.value)}
+                placeholder="Si tienes Bluesky, usamos tu foto de perfil automáticamente"
+              />
+            </label>
+          )}
+
+          {(type === "developer" || descriptionNeeded) && (
+            <label className="field-row-stacked">
+              {type === "game" ? "Descripción" : "Sobre ti / tu estudio"}
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            </label>
+          )}
+
+          <label className="field-row-stacked">
+            Contacto (correo o usuario de Discord)
+            <input
+              type="text"
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+            />
+          </label>
+        </Dialog>
       )}
-    </span>
+    </>
   );
 }
 

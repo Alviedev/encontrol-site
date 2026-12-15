@@ -1,0 +1,101 @@
+/* Menu bar word: flat until pointed at or open.
+   Selectors are doubled up to beat 98.css's `.win98 button` rules. */
+.trigger.trigger {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 6px;
+  background: none;
+  box-shadow: none;
+  color: #000000;
+  text-shadow: none;
+}
+
+.trigger.trigger:hover,
+.trigger.trigger:focus-visible {
+  box-shadow:
+    inset -1px -1px grey,
+    inset 1px 1px #ffffff;
+  outline: none;
+}
+
+.trigger.trigger.trigger:not(:disabled):active {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px grey;
+}
+
+/* Clear the browser's own popover box: no border, no centering */
+.menu {
+  inset: auto;
+  margin: 0;
+  border: none;
+  min-width: 11rem;
+  max-width: 90vw;
+  color: #000000;
+}
+
+.menu:popover-open {
+  display: flex;
+}
+
+/* Start menu's side strip: a flat bar with the name running up it */
+.side {
+  display: flex;
+  align-items: flex-end;
+  width: 22px;
+  padding: 4px 0;
+  background: navy;
+  color: silver;
+  font-weight: 700;
+  font-size: 14px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Every kind of item looks the same: navy when highlighted */
+.menu .item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 20px 4px 10px;
+  background: none;
+  box-shadow: none;
+  border: none;
+  text-align: left;
+  text-decoration: none;
+  text-shadow: none;
+  color: #000000;
+  font: inherit;
+  cursor: default;
+}
+
+.menu .item:hover,
+.menu .item:focus-visible,
+.menu .items .item:not(:disabled):active {
+  background: navy;
+  color: #ffffff;
+  text-decoration: none;
+  outline: none;
+}
+
+.menu .item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.separator {
+  margin: 3px 2px;
+  border: none;
+  border-top: 1px solid grey;
+  border-bottom: 1px solid #ffffff;
+}

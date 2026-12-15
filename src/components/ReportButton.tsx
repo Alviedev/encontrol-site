@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { FaFlag } from "react-icons/fa";
 import styles from "./ReportButton.module.css";
+import Dialog from "./Dialog";
+import windowStyles from "./Window.module.css";
 
 const WORKER_URL = "https://helloworld.alvie-dev.workers.dev";
 
@@ -63,41 +65,28 @@ function ReportButton({ type, name, slug }: Props) {
 
   return (
     <div className={styles.wrapper}>
-      <button className={styles.trigger} onClick={() => setOpen(!open)}>
+      <button
+        className={`${windowStyles.button} ${styles.trigger}`}
+        onClick={() => setOpen(!open)}
+        aria-label={`Reportar: ${name}`}
+      >
         <FaFlag />
       </button>
 
       {open && (
-        <div className={styles.modal}>
-          <div className={styles.modalInner}>
-            <h3>Reportar: {name}</h3>
-            <p>Selecciona las razones del reporte</p>
-
-            <div className={styles.reasons}>
-              {REASONS.map((reason) => (
-                <button
-                  key={reason}
-                  className={`${styles.reason} ${selected.includes(reason) ? styles.selected : ""}`}
-                  onClick={() => toggleReason(reason)}
-                >
-                  {reason}
-                </button>
-              ))}
-            </div>
-
-            <textarea
-              className={styles.notes}
-              placeholder="Notas adicionales (opcional)"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-
-            <div className={styles.actions}>
-              <button className={styles.cancel} onClick={() => setOpen(false)}>
+        <Dialog
+          title={`Reportar: ${name}`}
+          onClose={() => setOpen(false)}
+          actions={
+            <>
+              <button
+                className={windowStyles.button}
+                onClick={() => setOpen(false)}
+              >
                 Cancelar
               </button>
               <button
-                className={styles.submit}
+                className={windowStyles.button}
                 onClick={handleSubmit}
                 disabled={selected.length === 0 || status === "sending"}
               >
@@ -109,9 +98,31 @@ function ReportButton({ type, name, slug }: Props) {
                       ? "Error, intenta de nuevo"
                       : "Enviar reporte"}
               </button>
-            </div>
+            </>
+          }
+        >
+          <p>Selecciona las razones del reporte</p>
+
+          <div className={styles.reasons}>
+            {REASONS.map((reason) => (
+              <button
+                key={reason}
+                className={`${windowStyles.button} ${styles.reason} ${selected.includes(reason) ? windowStyles.pressed : ""}`}
+                aria-pressed={selected.includes(reason)}
+                onClick={() => toggleReason(reason)}
+              >
+                {reason}
+              </button>
+            ))}
           </div>
-        </div>
+
+          <textarea
+            placeholder="Notas adicionales (opcional)"
+            aria-label="Notas adicionales"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+          />
+        </Dialog>
       )}
     </div>
   );

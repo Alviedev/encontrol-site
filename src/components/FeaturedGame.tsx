@@ -5,9 +5,11 @@ import { getFeaturedGame } from "../data/catalog";
 import { formatRelease } from "../data/common";
 import { t } from "../i18n";
 import SectionHeader from "./SectionHeader";
-import StoreIcons from "./StoreIcons";
+import StoreIcons, { storeIcons } from "./StoreIcons";
+import Menu, { type MenuItem } from "./Menu";
 import styles from "./FeaturedGame.module.css";
-import buttonStyles from "./ArrowButton.module.css";
+import Window from "./Window";
+import windowStyles from "./Window.module.css";
 
 const game = getFeaturedGame();
 
@@ -23,6 +25,39 @@ function FeaturedGame() {
     />
   );
 
+  const page = `/games/${game.id}`;
+  const stores = Object.entries(game.store) as [
+    keyof typeof storeIcons,
+    string,
+  ][];
+
+  // Menu bar like the media player window on the meetup 013 poster
+  const fileMenu: MenuItem[] = [
+    {
+      to: page,
+      label: t({ es: "Abrir página del juego", en: "Open game page" }),
+    },
+    ...stores.map(([key, href]) => ({
+      href,
+      label: t({ es: "Abrir en ", en: "Open on " }) + storeIcons[key][0],
+    })),
+  ];
+  const viewMenu: MenuItem[] = [
+    ...(clip
+      ? [
+          {
+            onSelect: () => setPlaying(true),
+            label: t({ es: "Tráiler", en: "Trailer" }),
+          },
+        ]
+      : []),
+    { to: "/games", label: t({ es: "Todos los juegos", en: "All games" }) },
+  ];
+  const helpMenu: MenuItem[] = game.developers.map((dev) => ({
+    to: `/developers/${dev.id}`,
+    label: t({ es: "Acerca de ", en: "About " }) + dev.name,
+  }));
+
   return (
     <section className={styles.section}>
       <SectionHeader
@@ -30,7 +65,20 @@ function FeaturedGame() {
         to="/games"
         linkLabel={t({ es: "Ver todos", en: "View all" })}
       />
-      <div className={styles.card}>
+      <Window
+        title={<Link to={page}>{game.title}</Link>}
+        label={game.title}
+        titleAs="h3"
+        stacked
+        menu={
+          <>
+            <Menu label={t({ es: "Archivo", en: "File" })} items={fileMenu} />
+            <Menu label={t({ es: "Ver", en: "View" })} items={viewMenu} />
+            <Menu label={t({ es: "Ayuda", en: "Help" })} items={helpMenu} />
+          </>
+        }
+        bodyClassName={styles.card}
+      >
         <div className={styles.media}>
           {!clip ? (
             <Link to={`/games/${game.id}`} tabIndex={-1}>
@@ -60,20 +108,19 @@ function FeaturedGame() {
         </div>
         <div className={styles.info}>
           <span className={styles.release}>{formatRelease(game.release)}</span>
-          <h3>{game.title}</h3>
           <span className={styles.devs}>
             {game.developers.map((d) => d.name).join(" · ")}
           </span>
           <p className={styles.description}>{t(game.description)}</p>
           <StoreIcons store={game.store} />
-          <Link to={`/games/${game.id}`} className={buttonStyles.button}>
+          <Link
+            to={`/games/${game.id}`}
+            className={`${windowStyles.button} ${styles.button}`}
+          >
             {t({ es: "Ver juego", en: "View game" })}
-            <span className={buttonStyles.arrow} aria-hidden="true">
-              →
-            </span>
           </Link>
         </div>
-      </div>
+      </Window>
     </section>
   );
 }

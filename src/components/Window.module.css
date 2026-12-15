@@ -1,0 +1,138 @@
+/* Frame, title bar, buttons and status bar come from 98.css (see style.css for the
+   adjustments). This file only adds the site's own layout on top. */
+.window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gray body. The page's colors are light-on-dark, so flip them in here,
+   and keep the site's own font for the content (98.css sets an 11px one on .window) */
+.body {
+  --white: #000000;
+  --text-muted: #1a1a1a;
+  --blue-accent: #000080;
+  --blue-mid: #808080;
+  --blue-dark: #c0c0c0;
+  --blue-darker: #c0c0c0;
+
+  flex: 1;
+  min-height: 0;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.statusBar {
+  margin-top: 2px;
+  text-align: left;
+}
+
+/* Page rules like `.hero p` would otherwise resize these */
+.window .statusBar p {
+  max-width: none;
+  font-size: 11px;
+  color: #000000;
+  white-space: nowrap;
+  /* long text (an address) is cut with "…" instead of widening the window */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Menu bar: flat words that only show a bevel when pointed at */
+.menuBar {
+  display: flex;
+  gap: 2px;
+  padding: 1px 0;
+}
+
+/* Window buttons at work */
+.minimized {
+  display: none;
+}
+
+/* Two copies of the frame behind it, up and to the left */
+.stacked {
+  margin: 14px 0 0 14px;
+}
+
+.stacked::before,
+.stacked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: silver;
+  border-top: 21px solid navy;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset -2px -2px grey;
+  outline: 1px solid #0a0a0a;
+}
+
+.stacked::before {
+  transform: translate(-14px, -14px);
+}
+
+.stacked::after {
+  transform: translate(-7px, -7px);
+}
+
+/* Links that look like 98.css push buttons (it only styles <button>) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  min-height: 23px;
+  padding: 0 12px;
+  font-family: "Pixelated MS Sans Serif", Arial;
+  font-size: 11px;
+  -webkit-font-smoothing: none;
+  color: #222222;
+  background: silver;
+  border: none;
+  text-decoration: none;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px grey,
+    inset 2px 2px #dfdfdf;
+}
+
+/* beats 98.css's blue link color */
+:global(.win98) a.button {
+  color: #222222;
+}
+
+.button:hover {
+  text-decoration: none;
+  background: silver;
+}
+
+.button:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+.button:active,
+.button.pressed {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px grey;
+}
+
+/* Toggle buttons that are on stay pushed in */
+.button.pressed {
+  background-color: #dfdfdf;
+}
+
+.button:disabled {
+  color: grey;
+  text-shadow: 1px 1px #ffffff;
+  cursor: default;
+}

@@ -7,6 +7,8 @@ import {
 } from "../data/socials";
 import UpcomingEvents from "../components/UpcomingEvents";
 import FeaturedGame from "../components/FeaturedGame";
+import Window from "../components/Window";
+import windowStyles from "../components/Window.module.css";
 import { FaDiscord, FaInstagram } from "react-icons/fa";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
@@ -84,72 +86,70 @@ function Home() {
           })}
         </p>
         <div className={styles.grid}>
-          <section className={`${styles.card} ${styles.discordCard}`}>
-            <div className={styles.discordText}>
-              <h2> {t({ es: "Únete al Discord", en: "Join our Discord" })}</h2>
+          <Window
+            as="section"
+            title={t({ es: "Únete al Discord", en: "Join our Discord" })}
+            titleAs="h2"
+            bodyClassName={styles.card}
+            status={
+              discordCounts.members && [
+                `${discordCounts.members} ${t({ es: "miembros", en: "members" })}`,
+                discordCounts.online &&
+                  `${discordCounts.online} ${t({ es: "en linea", en: "online" })}`,
+              ]
+            }
+          >
+            <div className={styles.message}>
+              <FaDiscord className={styles.discordIcon} aria-hidden="true" />
               <p>
                 {t({
-                  es: "Núcleo de reunion, organizacion, y discusion de temas \n relacionados a videojuegos y la comunidad.",
-                  en: "Hub for meetups, organizing, and discussing topics \n revolving videogames and the community.",
+                  es: "Núcleo de reunion, organizacion, y discusion de temas relacionados a videojuegos y la comunidad.",
+                  en: "Hub for meetups, organizing, and discussing topics revolving videogames and the community.",
                 })}
               </p>
-              {discordCounts.members && (
-                <p className={styles.stats}>
-                  <span>
-                    {discordCounts.members}{" "}
-                    {t({ es: "miembros", en: "members" })}
-                  </span>
-                  {discordCounts.online && (
-                    <span>
-                      <span className={styles.onlineDot} aria-hidden="true" />
-                      {discordCounts.online}{" "}
-                      {t({ es: "en linea", en: "online" })}
-                    </span>
-                  )}
-                </p>
-              )}
             </div>
             <a
               href={DISCORD_INVITE}
               target="_blank"
               rel="noreferrer"
-              className={`${styles.cardButton} ${styles.discordButton}`}
+              className={windowStyles.button}
             >
-              <FaDiscord />
               {t({ es: "Unirse al servidor", en: "Join server" })}
             </a>
-          </section>
-          <section className={`${styles.card} ${styles.instagramCard}`}>
-            <div className={styles.discordText}>
-              <h2>
-                {t({
-                  es: "Síguenos en Instagram",
-                  en: "Follow us on Instagram",
-                })}
-              </h2>
+          </Window>
+          <Window
+            as="section"
+            title={t({
+              es: "Síguenos en Instagram",
+              en: "Follow us on Instagram",
+            })}
+            titleAs="h2"
+            bodyClassName={styles.card}
+            status={[
+              `${INSTAGRAM_FOLLOWERS} ${t({ es: "seguidores", en: "followers" })}`,
+            ]}
+          >
+            <div className={styles.message}>
+              <FaInstagram
+                className={styles.instagramIcon}
+                aria-hidden="true"
+              />
               <p>
                 {t({
                   es: "Sitio de difusión de comunicados. Danos follow para estar al pendiente de todos los eventos, juntadas, proyectos y más!",
                   en: "Broadcasting channel for communications. Follow us for events, meetups, community projects and more!",
                 })}
               </p>
-              <p className={styles.stats}>
-                <span>
-                  {INSTAGRAM_FOLLOWERS}{" "}
-                  {t({ es: "seguidores", en: "followers" })}
-                </span>
-              </p>
             </div>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className={`${styles.cardButton} ${styles.instagramButton}`}
+              className={windowStyles.button}
             >
-              <FaInstagram />
               {t({ es: "Seguir", en: "Follow" })}
             </a>
-          </section>
+          </Window>
         </div>
       </section>
 

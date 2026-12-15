@@ -1,5 +1,5 @@
 .footer {
-  border-top: 4px solid var(--blue-accent);
+  border-top: var(--etched);
   background-color: var(--blue-dark);
   padding: 2rem;
   display: flex;
@@ -42,14 +42,38 @@
   transition: color 0.2s;
 }
 
+/* Its own band, separated from the socials below by a line */
 .support {
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+  padding-bottom: 1.75rem;
+  border-bottom: var(--etched);
+}
+
+.label {
+  font-size: 0.9rem;
   color: var(--text-muted);
   text-align: center;
-  display: grid;
+}
+
+/* Logos in one row, centered on each other, wrapping on narrow screens */
+.supporters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 3.5rem;
+}
+
+.supporters a {
+  display: flex;
 }
 
 .supportImage {
-  margin: 2rem;
+  height: 28px;
+  width: auto;
 }

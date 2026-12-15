@@ -7,6 +7,8 @@ import {
   formatLocation,
 } from "../data/events";
 import styles from "./Events.module.css";
+import ButtonGroup from "../components/ButtonGroup";
+import Window from "../components/Window";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
 
@@ -71,7 +73,7 @@ function Events() {
       <p>{t(intro)}</p>
       <UpcomingEvents />
       <section className={`intro ${styles.intro}`}>
-        <h1>¿Por qué asistir a eventos?</h1>
+        <h2>¿Por qué asistir a eventos?</h2>
         <p>
           Puedes ganar exposición para ti, tu projecto/juego/portafolio. Haces
           networking. Encuentras recursos, herramientas, ayuda, feedback e
@@ -87,13 +89,15 @@ function Events() {
 
       <section id={PAST_EVENTS_ID} className={styles.pastSection}>
         <h2>Eventos Pasados</h2>
-        <p>Ordenando por:</p>
-        <button
-          className={styles.sortButton}
-          onClick={() => setOrder(order === "asc" ? "desc" : "asc")}
-        >
-          {order === "asc" ? "Más antiguos" : "Más recientes"}
-        </button>
+        <ButtonGroup
+          label="Ordenar por:"
+          options={[
+            ["desc", "Más recientes"],
+            ["asc", "Más antiguos"],
+          ]}
+          value={order}
+          onChange={setOrder}
+        />
         <div className={styles.list}>
           {past.map((event, index) => (
             <div
@@ -116,14 +120,18 @@ function Events() {
                   />
                 </div>
               )}
-              <div className={styles.cardInfo}>
-                <span className={styles.date}>{formatEventDate(event)}</span>
-                <h3>{event.title}</h3>
-                <span className={styles.location}>
-                  {formatLocation(event.location)}
-                </span>
+              <Window
+                title={event.title}
+                titleAs="h3"
+                className={styles.cardInfo}
+                bodyClassName={styles.cardBody}
+                status={[
+                  formatEventDate(event),
+                  formatLocation(event.location),
+                ]}
+              >
                 <p>{event.recap ?? event.description}</p>
-              </div>
+              </Window>
             </div>
           ))}
         </div>
