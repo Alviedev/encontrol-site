@@ -551,5 +551,17 @@
       "https://img.itch.zone/aW1hZ2UvNTMzODE1MC8zMjIzMzgzOS5wbmc=/347x500/BOf1M%2B.png",
       "https://img.itch.zone/aW1hZ2UvNTMzODE1MC8zMjIzMzg1OS5wbmc=/347x500/1mc44g.png"
     ]
+  },
+  "https://calixjumio.itch.io/tired": {
+    "iconUrl": "https://img.itch.zone/aW1nLzMzMTAwMjAyLnBuZw==/32x32%23/lVfHaT.png",
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTI0NTE0OC8zMzE1NjI2NC5naWY=/original/sUe36U.gif",
+      "https://img.itch.zone/aW1hZ2UvNTI0NTE0OC8zMzEwMDMyNi5naWY=/original/MPOF%2FH.gif",
+      "https://img.itch.zone/aW1hZ2UvNTI0NTE0OC8zMzE1NjI3Mi5naWY=/original/hEbZQt.gif"
+    ]
+  },
+  "https://alviedev.itch.io/pong-paladin": {
+    "iconUrl": "https://img.itch.zone/aW1nLzMyNjgwNDU1LnBuZw==/32x32%23/sveKB6.png",
+    "screenshots": []
   }
 }
