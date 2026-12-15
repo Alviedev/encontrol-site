@@ -2,7 +2,6 @@
 // games.json and developers.json (one record per row, developers referenced by id),
 // so moving it to a database later only means rewriting this file.
 import type { Developer, Game, GameRecord } from "./common";
-import { isReleased } from "./common";
 import { socialIcons } from "../components/SocialIcons";
 import { storeIcons } from "../components/StoreIcons";
 import developerData from "./developers.json";
@@ -89,16 +88,4 @@ export function getFeaturedGame(): Game {
   // Weeks since the Unix epoch (a Thursday); +3 days makes weeks start on Monday
   const week = Math.floor((Date.now() / 86_400_000 + 3) / 7);
   return games[week % games.length];
-}
-
-// The most recently released games, newest first (exact dates that have arrived only)
-export function getLatestReleases(count: number): Game[] {
-  return games
-    .filter((game) => isReleased(game.release))
-    .sort((a, b) =>
-      b.release.type === "date" && a.release.type === "date"
-        ? b.release.value.localeCompare(a.release.value)
-        : 0,
-    )
-    .slice(0, count);
 }

@@ -10,12 +10,8 @@ import UpcomingEvents from "../components/UpcomingEvents";
 import FeaturedGame from "../components/FeaturedGame";
 import GameGrid from "../components/GameGrid";
 import SectionHeader from "../components/SectionHeader";
-import {
-  getDevelopers,
-  getFeaturedGame,
-  getGames,
-  getLatestReleases,
-} from "../data/catalog";
+import { getDevelopers, getFeaturedGame, getGames } from "../data/catalog";
+import { isReleased } from "../data/common";
 import { events, isPast } from "../data/events";
 import Window from "../components/Window";
 import windowStyles from "../components/Window.module.css";
@@ -83,8 +79,15 @@ const meetupCount = Math.max(
 // "Recent releases": newest games, leaving out the one already featured above
 const SHELF_SIZE = 8;
 const featured = getFeaturedGame();
-const latest = getLatestReleases(SHELF_SIZE + 1)
-  .filter((game) => game.id !== featured.id)
+// (sorted here, not in catalog.ts: common.ts's date helpers need the browser, and the
+// build's data check loads catalog.ts outside one)
+const latest = getGames()
+  .filter((game) => game.id !== featured.id && isReleased(game.release))
+  .sort((a, b) =>
+    a.release.type === "date" && b.release.type === "date"
+      ? b.release.value.localeCompare(a.release.value)
+      : 0,
+  )
   .slice(0, SHELF_SIZE);
 
 function Home() {
