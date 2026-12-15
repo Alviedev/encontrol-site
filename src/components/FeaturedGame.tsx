@@ -81,7 +81,7 @@ function FeaturedGame() {
       >
         <div className={styles.media}>
           {!clip ? (
-            <Link to={`/games/${game.id}`} tabIndex={-1}>
+            <Link to={`/games/${game.id}`} tabIndex={-1} aria-hidden="true">
               {cover}
             </Link>
           ) : playing ? (

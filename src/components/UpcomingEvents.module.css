@@ -43,14 +43,14 @@
 }
 
 .date {
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   color: var(--blue-accent);
   line-height: 1.8;
 }
 
 .location {
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   color: var(--text-muted);
 }

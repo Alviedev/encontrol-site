@@ -71,11 +71,15 @@ function Developers() {
               key={dev.id}
               title={<Link to={`/developers/${dev.id}`}>{dev.name}</Link>}
               label={dev.name}
-              titleAs="h3"
+              titleAs="h2"
               bodyClassName={styles.card}
             >
               <div className={styles.header}>
-                <Link to={`/developers/${dev.id}`} tabIndex={-1}>
+                <Link
+                  to={`/developers/${dev.id}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
                   <DevLogo dev={dev} className={styles.logo} />
                 </Link>
                 <SocialIcons links={dev.links} />

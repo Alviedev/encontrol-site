@@ -53,16 +53,19 @@
   direction: ltr;
 }
 
-.info h3 {
+/* doubled to beat 98.css's and the page's own h2 styles */
+.info.info h2 {
   font-size: 2rem;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .meta {
   display: flex;
   gap: 1.5rem;
   align-items: center;
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
 }
 
 .meta a {
@@ -113,8 +116,8 @@
 }
 
 .teamName {
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   color: var(--blue-accent);
 }
 
@@ -123,7 +126,7 @@
   color: inherit;
 }
 
-.titleLink:hover h3 {
+.titleLink:hover h2 {
   color: var(--blue-accent);
 }
 
@@ -138,8 +141,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   color: var(--white);
   text-decoration: none;
   transition: color 0.2s;

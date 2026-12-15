@@ -34,6 +34,12 @@
   color: #000000;
 }
 
+/* tripled to beat 98.css's `.win98.window` font whatever order the sheets load in */
+.menu.menu.menu {
+  font: var(--font-ui);
+  -webkit-font-smoothing: auto;
+}
+
 .menu:popover-open {
   display: flex;
 }

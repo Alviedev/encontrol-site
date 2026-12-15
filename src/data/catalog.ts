@@ -2,6 +2,7 @@
 // games.json and developers.json (one record per row, developers referenced by id),
 // so moving it to a database later only means rewriting this file.
 import type { Developer, Game, GameRecord } from "./common";
+import { isReleased } from "./common";
 import { socialIcons } from "../components/SocialIcons";
 import { storeIcons } from "../components/StoreIcons";
 import developerData from "./developers.json";
@@ -23,7 +24,10 @@ function checkLinks(owner: string, links: object, allowed: object) {
 function checkIds(kind: string, records: { id: string }[]) {
   const seen = new Set<string>();
   for (const { id } of records) {
-    check(/^[\w-]+$/.test(id), `${kind} id "${id}" can only use letters, numbers, - and _`);
+    check(
+      /^[\w-]+$/.test(id),
+      `${kind} id "${id}" can only use letters, numbers, - and _`,
+    );
     check(!seen.has(id), `${kind} id "${id}" is used twice`);
     seen.add(id);
   }
@@ -34,7 +38,8 @@ const gameRecords = gameData as GameRecord[];
 
 checkIds("developer", developerRecords);
 checkIds("game", gameRecords);
-for (const dev of developerRecords) checkLinks(`Developer "${dev.id}"`, dev.links, socialIcons);
+for (const dev of developerRecords)
+  checkLinks(`Developer "${dev.id}"`, dev.links, socialIcons);
 
 const developers = developerRecords.map(withBlueskyAvatar);
 const developersById = new Map(developers.map((d) => [d.id, d]));
@@ -84,4 +89,16 @@ export function getFeaturedGame(): Game {
   // Weeks since the Unix epoch (a Thursday); +3 days makes weeks start on Monday
   const week = Math.floor((Date.now() / 86_400_000 + 3) / 7);
   return games[week % games.length];
+}
+
+// The most recently released games, newest first (exact dates that have arrived only)
+export function getLatestReleases(count: number): Game[] {
+  return games
+    .filter((game) => isReleased(game.release))
+    .sort((a, b) =>
+      b.release.type === "date" && a.release.type === "date"
+        ? b.release.value.localeCompare(a.release.value)
+        : 0,
+    )
+    .slice(0, count);
 }

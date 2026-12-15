@@ -6,9 +6,7 @@
 }
 
 .label {
-  font-family: "Pixelated MS Sans Serif", Arial;
-  font-size: 11px;
-  -webkit-font-smoothing: none;
+  font: var(--font-ui);
   color: #000000;
 }
 

@@ -170,7 +170,7 @@ function List() {
               key={game.id}
               title={<Link to={link}>{game.title}</Link>}
               label={game.title}
-              titleAs="h3"
+              titleAs="h2"
               bodyClassName={styles.card}
             >
               {image}
@@ -184,7 +184,7 @@ function List() {
               {image}
               <div className={styles.info}>
                 <Link to={link} className={styles.titleLink}>
-                  <h3>{game.title}</h3>
+                  <h2>{game.title}</h2>
                 </Link>
                 {details}
               </div>

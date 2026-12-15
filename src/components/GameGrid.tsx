@@ -4,9 +4,15 @@ import GameCover from "./GameCover";
 import styles from "./GameGrid.module.css";
 
 // Grid of game thumbnails linking to each game's page
-function GameGrid({ games }: { games: Game[] }) {
+function GameGrid({
+  games,
+  className = "",
+}: {
+  games: Game[];
+  className?: string;
+}) {
   return (
-    <div className={styles.grid}>
+    <div className={`${styles.grid} ${className}`}>
       {games.map((game) => (
         <Link key={game.id} to={`/games/${game.id}`} className={styles.card}>
           <GameCover game={game} className={styles.cover} />

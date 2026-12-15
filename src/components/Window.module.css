@@ -32,7 +32,9 @@
 /* Page rules like `.hero p` would otherwise resize these */
 .window .statusBar p {
   max-width: none;
-  font-size: 11px;
+  padding: 3px 6px;
+  font: var(--font-ui);
+  -webkit-font-smoothing: auto;
   color: #000000;
   white-space: nowrap;
   /* long text (an address) is cut with "…" instead of widening the window */
@@ -86,11 +88,9 @@
   align-items: center;
   justify-content: center;
   min-width: 75px;
-  min-height: 23px;
-  padding: 0 12px;
-  font-family: "Pixelated MS Sans Serif", Arial;
-  font-size: 11px;
-  -webkit-font-smoothing: none;
+  min-height: 30px;
+  padding: 0 16px;
+  font: var(--font-ui);
   color: #222222;
   background: silver;
   border: none;

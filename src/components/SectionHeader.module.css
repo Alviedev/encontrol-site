@@ -1,14 +1,21 @@
-/* The etched line runs under the title and the button together */
+/* A gray toolbar strip across the page: the section's name on the left, its button on
+   the right. Same raised edge as the header bar, readable over the wallpaper too. */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 6px;
-  border-bottom: var(--etched);
+  padding: 4px 6px 4px 10px;
+  background-color: silver;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px grey,
+    inset 2px 2px #dfdfdf;
 }
 
 .header.header h2 {
   padding-bottom: 0;
   border-bottom: none;
+  color: #000000;
 }

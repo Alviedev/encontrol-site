@@ -1,23 +1,17 @@
 :root {
-  --blue-dark: #1a1a2e;
-  --blue-darker: #10101c; /* card backgrounds, a step below the page background */
+  --blue-dark: #008080; /* the plain teal of the old desktop */
+  --blue-darker: #006666; /* card backgrounds, a step below the page background */
   --blue-mid: #1a2a6e;
-  --blue-accent: #4a90d9;
+  --blue-accent: #ffffff;
   --encontrol-blue: #0e205d;
   --white: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.7);
+  --text-muted: #ffffff;
 
-  --font-pixel: "Press Start 2P", monospace;
   --font-body: "Times New Roman", Times, serif;
   --font-mono: "VictorMono", monospace;
-}
-
-@font-face {
-  font-family: "Press Start 2P";
-  src: url("/fonts/PressStart2P-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+  /* Interface text: buttons, menus, header links, status bars, taskbar. 98.css's pixel font
+     only comes at 11px, too small to read comfortably; it stays for title bars and headings. */
+  --font-ui: 400 15px/1.2 var(--font-mono);
 }
 
 @font-face {
@@ -113,8 +107,8 @@ a:hover {
 
 /* Buttons */
 button {
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   background-color: var(--blue-accent);
   color: var(--white);
   border: none;
@@ -192,4 +186,52 @@ main {
 /* The site's own button rules must not leak in */
 .win98 button:hover {
   background-color: silver;
+}
+
+/* Home page only: the Cerro de la Silla as the desktop wallpaper (set by Home.tsx).
+   Nothing on that page sits straight on it: text is in windows or gray toolbar strips.
+   Photo: "Cerro de La Silla on a warm day", CC0, Wikimedia Commons; shrunk to 640px and
+   reduced to 32 colors with error-diffusion dithering (ImageMagick), then blown up with square pixels.
+   Sized and placed so the saddle sits up and to the right, beside the title instead of
+   behind the Discord/Instagram windows: at 165vh tall (293vh wide) the saddle, 56% across
+   and 60% down the picture, lands 34vh from the top with the picture's bottom on the
+   screen's bottom; it never slides right far enough to leave a gap on the left. */
+body[data-wallpaper="cerro"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/wallpaper/cerro-de-la-silla.png") no-repeat;
+  background-size: auto 165vh;
+  background-position: min(0px, calc(85vw - 164vh)) 100%;
+  image-rendering: pixelated;
+}
+
+/* Every 98 button, label and text box uses the interface text */
+.win98 button,
+.win98 label,
+.win98 input,
+.win98 textarea {
+  font: var(--font-ui);
+  -webkit-font-smoothing: auto;
+}
+
+/* Text boxes grow with the text (98.css fixes them at 21px). Doubled to beat it. */
+.win98.win98 input:not([type="radio"], [type="checkbox"]) {
+  height: auto;
+  min-height: 28px;
+}
+
+/* Visitors who ask their system for less motion: CSS animations and fades finish at
+   once (the page transitions and header slide already follow this through MotionConfig
+   in Layout.tsx) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

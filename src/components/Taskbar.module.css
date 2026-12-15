@@ -12,9 +12,7 @@
   box-shadow:
     inset 0 1px #dfdfdf,
     inset 0 2px #ffffff;
-  font-family: "Pixelated MS Sans Serif", Arial;
-  font-size: 11px;
-  -webkit-font-smoothing: none;
+  font: var(--font-ui);
 }
 
 /* Bold, with the logo, like the real Start button. Doubled to beat `.win98 button` */
@@ -23,7 +21,7 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
-  height: 22px;
+  height: 28px;
   padding: 0 6px 0 3px;
   font-weight: 700;
 }
@@ -46,7 +44,7 @@
 .task.task {
   flex: 0 1 160px;
   min-width: 40px;
-  height: 22px;
+  height: 28px;
   padding: 0 6px;
   overflow: hidden;
   text-align: left;
@@ -59,7 +57,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 22px;
+  height: 28px;
   padding: 0 8px;
   white-space: nowrap;
 }
@@ -70,6 +68,6 @@
 }
 
 .tray svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }

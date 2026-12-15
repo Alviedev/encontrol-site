@@ -22,7 +22,7 @@
 }
 
 .card p {
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   color: var(--blue-accent);
 }
