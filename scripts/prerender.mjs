@@ -4,7 +4,7 @@
 //
 // Pages are found by following links from "/" and "/en", the same way a
 // crawler would. Each one is saved as dist/<path>.html, which Cloudflare
-// serves at /<path>.
+// serves at /<path>. The same crawl writes dist/sitemap.xml for search engines.
 import http from "node:http";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -53,6 +53,8 @@ const queue = [...START];
 const seen = new Set(queue);
 const rendered = new Map();
 const hidden = [];
+// For the sitemap: each indexable page's canonical URL and its language versions
+const sitemap = new Map();
 
 try {
   while (queue.length) {
@@ -66,6 +68,13 @@ try {
 
     rendered.set(route, "<!doctype html>\n" + (await page.evaluate(() => document.documentElement.outerHTML)));
     if (await page.$('meta[name="robots"][content="noindex"]')) hidden.push(route);
+    else {
+      const canonical = await page.$eval('link[rel="canonical"]', (l) => l.href);
+      const alternates = await page.$$eval('link[rel="alternate"][hreflang]', (links) =>
+        links.map((l) => ({ lang: l.hreflang, href: l.href })),
+      );
+      sitemap.set(canonical, alternates);
+    }
 
     for (const href of await page.$$eval("a[href]", (links) => links.map((a) => a.href))) {
       const url = new URL(href);
@@ -86,6 +95,21 @@ for (const [route, html] of rendered) {
   await writeFile(file, html);
 }
 
-console.log(`Pre-rendered ${rendered.size} pages.`);
+// Every indexable page, at the URL it names as canonical, with its other-language versions.
+const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const entries = [...sitemap].sort(([a], [b]) => a.localeCompare(b)).map(([loc, alternates]) =>
+  [
+    "  <url>",
+    `    <loc>${escape(loc)}</loc>`,
+    ...alternates.map((a) => `    <xhtml:link rel="alternate" hreflang="${escape(a.lang)}" href="${escape(a.href)}"/>`),
+    "  </url>",
+  ].join("\n"),
+);
+await writeFile(
+  path.join(DIST, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`,
+);
+
+console.log(`Pre-rendered ${rendered.size} pages; ${sitemap.size} in sitemap.xml.`);
 if (hidden.length)
   console.warn(`These are linked but marked noindex (not found?):\n  ${hidden.join("\n  ")}`);
