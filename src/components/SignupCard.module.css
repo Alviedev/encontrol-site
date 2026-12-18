@@ -24,3 +24,23 @@
   height: 32px;
   color: navy;
 }
+
+/* "?" beside the Add button */
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Old-desktop tooltip: pale yellow, thin black border */
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: 18rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid black;
+  background: #ffffe1;
+  color: black;
+  font: var(--font-ui);
+}

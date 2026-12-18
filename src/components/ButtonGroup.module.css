@@ -12,3 +12,76 @@
 .buttons {
   display: flex;
 }
+
+/* Flat toolbar (Explorer, Windows 98): a band with an etched edge, its buttons flat
+   until the mouse is over one */
+.toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px grey;
+}
+
+.tool.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  padding: 4px 6px 3px;
+  font: var(--font-ui);
+  font-size: 14px;
+  color: #222222;
+  background: silver;
+  border: none;
+  box-shadow: none;
+  min-height: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  color: #444444;
+}
+
+/* Raised under the mouse */
+.tool.tool:hover {
+  box-shadow:
+    inset -1px -1px grey,
+    inset 1px 1px #ffffff;
+}
+
+.tool:hover .icon {
+  color: navy;
+}
+
+.tool.tool:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -3px;
+}
+
+/* Held down, or switched on: sunken. On also gets the checkered fill 98 gave
+   toggled toolbar buttons */
+.tool.tool:active,
+.tool.tool[aria-pressed="true"] {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px grey;
+}
+
+.tool.tool[aria-pressed="true"] {
+  background: silver url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+.tool[aria-pressed="true"] .icon {
+  color: navy;
+}
+
+.tool:active .icon,
+.tool[aria-pressed="true"] .icon {
+  transform: translate(1px, 1px);
+}

@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { getGames } from "../../data/catalog";
 import { formatRelease, getReleaseOrder } from "../../data/common";
 import styles from "./List.module.css";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import SocialIcons from "../../components/SocialIcons";
 import StoreIcons from "../../components/StoreIcons";
 import ReportButton from "../../components/ReportButton";
@@ -16,6 +16,15 @@ import SearchBox, {
   matchesSearch,
   NoResults,
 } from "../../components/SearchBox";
+import {
+  FaCalendarAlt,
+  FaDice,
+  FaGlobeAmericas,
+  FaSortAlphaDown,
+  FaSteam,
+  FaTh,
+  FaThList,
+} from "react-icons/fa";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
@@ -28,6 +37,8 @@ const intro = {
 type SortMode = "random" | "title" | "release";
 
 type ViewMode = "compact" | "poster";
+
+type StoreFilter = "all" | "steam";
 
 const games = getGames();
 const randomOrder = [...games].sort(() => Math.random() - 0.5);
@@ -47,6 +58,13 @@ function List() {
   const [sort, setSort] = useState<SortMode>("random");
   const [view, setViewState] = useState<ViewMode>(savedView);
   const [query, setQuery] = useState("");
+  // Kept in the address (?store=steam) so a Steam-only list can be shared, e.g. during festivals
+  const [params, setParams] = useSearchParams();
+  const store: StoreFilter = params.get("store") === "steam" ? "steam" : "all";
+
+  function setStore(filter: StoreFilter) {
+    setParams(filter === "all" ? {} : { store: filter }, { replace: true });
+  }
 
   function setView(mode: ViewMode) {
     setViewState(mode);
@@ -70,8 +88,10 @@ function List() {
     }
   }, [sort]);
   // by title or developer name
-  const shown = sorted.filter((game) =>
-    matchesSearch(query, game.title, ...game.developers.map((d) => d.name)),
+  const shown = sorted.filter(
+    (game) =>
+      (store === "all" || game.store.steam) &&
+      matchesSearch(query, game.title, ...game.developers.map((d) => d.name)),
   );
 
   return (
@@ -82,21 +102,12 @@ function List() {
           <ButtonGroup
             label={t({ es: "Ordenar por:", en: "Sort by:" })}
             options={[
-              ["random", t({ es: "Aleatorio", en: "Random" })],
-              ["title", t({ es: "Título", en: "Title" })],
-              ["release", t({ es: "Fecha", en: "Date" })],
+              ["random", t({ es: "Aleatorio", en: "Random" }), FaDice],
+              ["title", t({ es: "Título", en: "Title" }), FaSortAlphaDown],
+              ["release", t({ es: "Fecha", en: "Date" }), FaCalendarAlt],
             ]}
             value={sort}
             onChange={setSort}
-          />
-          <ButtonGroup
-            label={t({ es: "Vista:", en: "View" })}
-            options={[
-              ["compact", t({ es: "Compacta", en: "Compact" })],
-              ["poster", t({ es: "Póster", en: "Poster" })],
-            ]}
-            value={view}
-            onChange={setView}
           />
           <SearchBox
             value={query}
@@ -108,6 +119,29 @@ function List() {
           />
         </HeaderControls>
       </PageHeader>
+
+      {/* Which games and how they're shown, in a toolbar strip over the list, so the
+          header window keeps just sorting and search */}
+      <div className={styles.toolbar}>
+        <ButtonGroup
+          label={t({ es: "Tienda:", en: "Store:" })}
+          options={[
+            ["all", t({ es: "Todas", en: "All" }), FaGlobeAmericas],
+            ["steam", "Steam", FaSteam],
+          ]}
+          value={store}
+          onChange={setStore}
+        />
+        <ButtonGroup
+          label={t({ es: "Vista:", en: "View:" })}
+          options={[
+            ["compact", t({ es: "Compacta", en: "Compact" }), FaThList],
+            ["poster", t({ es: "Póster", en: "Poster" }), FaTh],
+          ]}
+          value={view}
+          onChange={setView}
+        />
+      </div>
 
       <div
         className={`${styles.list} ${view === "compact" ? styles.compact : ""}`}

@@ -10,9 +10,8 @@ import UpcomingEvents from "../components/UpcomingEvents";
 import FeaturedGame from "../components/FeaturedGame";
 import GameGrid from "../components/GameGrid";
 import SectionHeader from "../components/SectionHeader";
-import { getDevelopers, getFeaturedGame, getGames } from "../data/catalog";
+import { getFeaturedGame, getGames } from "../data/catalog";
 import { isReleased } from "../data/common";
-import { events, isPast } from "../data/events";
 import Window from "../components/Window";
 import windowStyles from "../components/Window.module.css";
 import { FaDiscord, FaInstagram } from "react-icons/fa";
@@ -64,17 +63,7 @@ const ACTIVITIES = [
   ],
 ];
 
-// Welcome window's status bar: what the community adds up to, counted from the data
 const gameCount = getGames().length;
-const studioCount = getDevelopers().length;
-// Meetups are numbered ("Meetup 001", "Meetup (015)"): the last one held gives the count,
-// even when an old one is missing from the list
-const meetupCount = Math.max(
-  0,
-  ...events
-    .filter((e) => isPast(e))
-    .map((e) => Number(e.title.match(/^Meetup \(?(\d+)/)?.[1] ?? 0)),
-);
 
 // "Recent releases": newest games, leaving out the one already featured above
 const SHELF_SIZE = 8;
@@ -110,13 +99,6 @@ function Home() {
           title={t({ es: "Bienvenido", en: "Welcome" })}
           className={styles.welcome}
           bodyClassName={styles.welcomeBody}
-          status={[
-            discordCounts.members &&
-              `${discordCounts.members} ${t({ es: "miembros", en: "members" })}`,
-            `${gameCount} ${t({ es: "juegos", en: "games" })}`,
-            `${studioCount} ${t({ es: "estudios", en: "studios" })}`,
-            `${meetupCount} meetups`,
-          ]}
         >
           <div className={styles.banner}>
             <img

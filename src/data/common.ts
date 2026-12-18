@@ -18,6 +18,7 @@ export type Developer = {
   name: string;
   logoUrl?: string;
   bio?: string;
+  role?: Localized; // what they do, e.g. "3D artist"
   links: TeamLinks;
   circle?: boolean;
 };

@@ -56,6 +56,17 @@ const games: Game[] = gameRecords.map(({ developerIds, ...record }) => {
 });
 const gamesById = new Map(games.map((g) => [g.id, g]));
 
+// Developers without a logo (or Bluesky avatar) show the icon of one of their games,
+// preferring one they made alone. Set on the shared objects so games' developers see it too.
+for (const dev of developers) {
+  if (dev.logoUrl) continue;
+  const withIcon = games.filter(
+    (g) => g.iconUrl && g.developers.some((d) => d.id === dev.id),
+  );
+  const pick = withIcon.find((g) => g.developers.length === 1) ?? withIcon[0];
+  if (pick) dev.logoUrl = pick.iconUrl;
+}
+
 export function getGames(): Game[] {
   return games;
 }

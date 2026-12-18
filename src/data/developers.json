@@ -154,6 +154,10 @@
   {
     "id": "HuBee",
     "name": "HuBee",
+    "role": {
+      "es": "Artista 3D",
+      "en": "3D artist"
+    },
     "logoUrl": "https://cdna.artstation.com/p/assets/images/images/091/979/218/smaller_square/humberto-vidal-hubee.jpg",
     "links": {
       "linkedin": "https://www.linkedin.com/in/hubee/",
@@ -163,6 +167,10 @@
   {
     "id": "AT7",
     "name": "AT7Studio",
+    "role": {
+      "es": "Generalista / Empresa propia",
+      "en": "Generalist / Business owner"
+    },
     "logoUrl": "/devs/AT7Studio.png",
     "links": {
       "linkedin": "https://www.linkedin.com/company/at7-studio/home/",
@@ -177,10 +185,12 @@
   {
     "id": "joy",
     "name": "Jooyink",
+    "logoUrl": "/devs/Jooyink.jpg",
     "links": {
       "website": "https://portafoliojooyink.my.canva.site/cursos?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
       "instagram": "https://www.instagram.com/jooyink/",
-      "itch": "https://itch.io/profile/jooyink"
+      "itch": "https://itch.io/profile/jooyink",
+      "youtube": "https://www.youtube.com/@Jooyink"
     }
   },
   {
@@ -224,7 +234,6 @@
   {
     "id": "SisyphusStudios",
     "name": "Sisyphus Studios",
-    "logoUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:abcwva4tn6nf4nr4czoyxvuf/bafkreif5q7hco26t7q7vtrwx77mxkq6d2si6i4umoq7g5oqzayivu5xxfq",
     "links": {
       "itch": "https://dhazard.itch.io/",
       "bluesky": "https://bsky.app/profile/goldenhunterx.bsky.social",
@@ -234,6 +243,10 @@
   {
     "id": "Ramiro",
     "name": "RamiroME",
+    "role": {
+      "es": "Artista 3D",
+      "en": "3D artist"
+    },
     "logoUrl": "https://cdna.artstation.com/p/users/avatars/000/372/656/large/9b17c55738fdf1a475ff7c166b7d0827.jpg?1487087270",
     "links": {
       "artstation": "https://www.artstation.com/ramirome",
@@ -244,7 +257,7 @@
   {
     "id": "azul",
     "name": "Azulbit8",
-    "logoUrl": "https://img.itch.zone/aW1nLzY4OTUyNTMucG5n/80x80%23/yxj4p3.png",
+    "logoUrl": "/devs/Azulbit8.png",
     "links": {
       "itch": "https://azulbit8.itch.io/"
     }
@@ -306,5 +319,37 @@
     "id": "NostDev",
     "name": "NostDev",
     "links": {}
+  },
+  {
+    "id": "Daltair",
+    "name": "Daltair",
+    "links": {
+      "steam": "https://store.steampowered.com/developer/GVANDAL",
+      "twitter": "https://x.com/jdaltair",
+      "facebook": "https://www.facebook.com/daltaired/",
+      "youtube": "https://www.youtube.com/@jdaltair"
+    }
+  },
+  {
+    "id": "FeralSquid",
+    "name": "FeralSquid",
+    "logoUrl": "https://avatars.fastly.steamstatic.com/81b0c0522bf7f138f984fa6b03b85e3b2dbfd668_full.jpg",
+    "links": {
+      "website": "https://www.feralsquid.com/",
+      "steam": "https://store.steampowered.com/curator/45811880",
+      "twitter": "https://x.com/FeralSquidGames",
+      "instagram": "https://www.instagram.com/feralsquidgames/",
+      "facebook": "https://www.facebook.com/FeralSquid1",
+      "youtube": "https://www.youtube.com/@FeralSquid"
+    }
+  },
+  {
+    "id": "XibalbaStudios",
+    "name": "Xibalba Studios",
+    "links": {
+      "steam": "https://store.steampowered.com/app/454520/MilitAnt/",
+      "twitter": "https://x.com/XibalbaStudios",
+      "facebook": "https://www.facebook.com/xibalbastudios/"
+    }
   }
 ]

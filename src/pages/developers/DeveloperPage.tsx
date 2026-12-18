@@ -24,7 +24,7 @@ function DeveloperPage() {
 
   const back = (
     <Link to="/developers" className={`${windowStyles.button} ${detail.back}`}>
-      ← Volver a desarrolladores
+      ← {t({ es: "Volver a desarrolladores", en: "Back to developers" })}
     </Link>
   );
 
@@ -59,6 +59,11 @@ function DeveloperPage() {
       >
         <DevLogo dev={dev} className={`${detail.picture} ${styles.logo}`} />
         <div className={detail.info}>
+          {dev.role && (
+            <p>
+              <strong>{t(dev.role)}</strong>
+            </p>
+          )}
           {dev.bio && <p>{dev.bio}</p>}
           <SocialIcons links={dev.links} />
           {devGames.length > 0 && (

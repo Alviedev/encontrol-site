@@ -15,6 +15,7 @@ import SearchBox, {
 } from "../../components/SearchBox";
 import GameListBox from "../../components/GameListBox";
 import windowStyles from "../../components/Window.module.css";
+import { FaDice, FaGamepad, FaSortAlphaDown } from "react-icons/fa";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
@@ -55,11 +56,11 @@ function Developers() {
         <p>{t(intro)}</p>
         <HeaderControls>
           <ButtonGroup
-            label="Ordenar por:"
+            label={t({ es: "Ordenar por:", en: "Sort by:" })}
             options={[
-              ["random", "Aleatorio"],
-              ["alpha", "Nombre"],
-              ["games", "Juegos"],
+              ["random", t({ es: "Aleatorio", en: "Random" }), FaDice],
+              ["alpha", t({ es: "Nombre", en: "Name" }), FaSortAlphaDown],
+              ["games", t({ es: "Juegos", en: "Games" }), FaGamepad],
             ]}
             value={sort}
             onChange={setSort}
@@ -105,12 +106,22 @@ function Developers() {
                 <span className={styles.name}>{dev.name}</span>
               </div>
               <hr className={styles.separator} />
-              {Object.keys(dev.links).length > 0 && (
+              {(dev.role || Object.keys(dev.links).length > 0) && (
                 <dl className={styles.properties}>
-                  <dt>{t({ es: "Redes:", en: "Links:" })}</dt>
-                  <dd>
-                    <SocialIcons links={dev.links} />
-                  </dd>
+                  {dev.role && (
+                    <>
+                      <dt>{t({ es: "Rol:", en: "Role:" })}</dt>
+                      <dd>{t(dev.role)}</dd>
+                    </>
+                  )}
+                  {Object.keys(dev.links).length > 0 && (
+                    <>
+                      <dt>{t({ es: "Redes:", en: "Links:" })}</dt>
+                      <dd>
+                        <SocialIcons links={dev.links} />
+                      </dd>
+                    </>
+                  )}
                 </dl>
               )}
               {devGames.length > 0 && <GameListBox games={devGames} compact />}

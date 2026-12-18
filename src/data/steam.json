@@ -1,4 +1,17 @@
 {
+  "454520": {
+    "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/454520/capsule_616x353.jpg?t=1478798172",
+    "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/454520/portrait.png?t=1478798172",
+    "iconUrl": "https://shared.akamai.steamstatic.com/community_assets/images/apps/454520/d5d921a41785bae118a863d6f21af26a7def82db.jpg",
+    "description": {
+      "es": "MilitAnt™ es un juego de disparos/desplazamientos laterales en plataformas lleno de acción. Ambientado en un mundo gobernado por los insectos, una hormiga soldado solitaria debe defender su colonia de origen a toda costa de una invasión brutal por parte de la infantería de termitas, la fuerza aérea de las avispas y otras naciones de insectos enemigos.",
+      "en": "MilitAnt™ blends old school action with a 2.5D shooter gameplay for an epic platforming experience. Jump to the battlefield for a completely original experience of “Epic-tiny proportions”."
+    },
+    "release": {
+      "type": "date",
+      "value": "2016-07-12"
+    }
+  },
   "609720": {
     "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/609720/capsule_616x353.jpg?t=1745569353",
     "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/609720/library_600x900_2x.jpg?t=1745569353",
@@ -22,6 +35,18 @@
     "release": {
       "type": "date",
       "value": "2018-11-12"
+    }
+  },
+  "920620": {
+    "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920620/capsule_616x353.jpg?t=1535529753",
+    "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920620/portrait.png?t=1535529753",
+    "iconUrl": "https://shared.akamai.steamstatic.com/community_assets/images/apps/920620/d28fba64ae666576a36099c5714bfcbe915e3b9b.jpg",
+    "description": {
+      "en": "Fight the Plague with easy to learn controls and a linear game play focused on action in this 2D action game inspired by arcade games of old; Deal with enemies from a distance with your guns or get in close and personal with your blades, but mostly, combine them both to dominate the fight. Claim new power ups and adapt them to your play style."
+    },
+    "release": {
+      "type": "date",
+      "value": "2018-08-24"
     }
   },
   "1419510": {
@@ -71,6 +96,18 @@
     "release": {
       "type": "date",
       "value": "2022-04-14"
+    }
+  },
+  "2289670": {
+    "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2289670/capsule_616x353.jpg?t=1759509439",
+    "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2289670/library_600x900_2x.jpg?t=1759509439",
+    "iconUrl": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2289670/91566957d9637543836b37e14ec6ab8aa18855e5.jpg",
+    "description": {
+      "en": "A 2D action shooter/hack&slash set in a fantasy land where the gun is law... but so is the blade!"
+    },
+    "release": {
+      "type": "date",
+      "value": "2025-09-19"
     }
   },
   "2318570": {
@@ -203,6 +240,19 @@
       "value": "2024-10-09"
     }
   },
+  "3261440": {
+    "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3261440/f43eb4ae0c5354bb49a7abd5a36f27d325f4e22f/capsule_616x353_2x.jpg?t=1767387749",
+    "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3261440/ddef644daf4bc50196cbb0d24aecedfe41ec156a/library_600x900_2x.jpg?t=1767387749",
+    "iconUrl": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3261440/23417c77f2cca14a93d902647a64f099e3d6f3df.jpg",
+    "description": {
+      "es": "PETRACAL es un juego de supervivencia en primera persona ambientado en los túneles de una cueva. Traza un mapa, planifica, explora, devora, mantén tu cordura y ábrete camino para escapar utilizando todo lo que tengas a tu alcance para sobrevivir.",
+      "en": "PETRACAL is a first person dungeon-crawler survival set in the tunnels of a cave. Chart, plan, explore, devour, stay sane, and crawl your way to escape using everything you have at your hands reach to survive."
+    },
+    "release": {
+      "type": "date",
+      "value": "2025-12-15"
+    }
+  },
   "3345590": {
     "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3345590/562ea78c751616a33eaf86de6859c4bc55935eb3/capsule_616x353_2x.jpg?t=1788215744",
     "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3345590/d93f96d82f57ce508842f1fa243647751ddb825e/library_capsule_2x.jpg?t=1788215744",
@@ -298,6 +348,19 @@
     "iconUrl": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4863130/c2ba428ad82c8586fae8c3c5756cc8ab8fe44c1f.jpg",
     "description": {
       "en": "TeaKnights is a Y2K-inspired musical rail shooter set across seven tea-powered biodomes. As apprentice Camellia Jetsworth, blast enemies with TeaSetter REGALIAS, build chain combos to drive the dynamic soundtrack, face bosses, aid fellow knights, explore the overworld, and customize your look."
+    }
+  },
+  "5073030": {
+    "capsuleUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5073030/6209a336447da1e36b80139f7fce78be1c59c6e3/capsule_616x353_2x.jpg?t=1797495646",
+    "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5073030/a9c509cc4e2bd1b8b27ab7a8f4b0131611250b9e/library_capsule_2x.jpg?t=1797495646",
+    "iconUrl": "https://shared.akamai.steamstatic.com/community_assets/images/apps/5073030/9a34029d9493fcb6c2dbff87434057f3b8e57c12.jpg",
+    "description": {
+      "es": "Eres un prisionero condenado a trabajar en un faro en ruinas. Cada noche, corres contra el reloj para reparar todo lo que falla antes de que se te acabe el tiempo. Repara, explora y sobrevive en este inquietante juego de terror en primera persona.",
+      "en": "You're a prisoner sentenced to work at a crumbling lighthouse. Every night, you race against the clock, repairing whatever fails before your time runs out. Repair, explore, survive in this terrifying first-person horror game."
+    },
+    "release": {
+      "type": "year",
+      "value": 2026
     }
   },
   "5242820": {

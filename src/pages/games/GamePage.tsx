@@ -31,7 +31,7 @@ function GamePage() {
 
   const back = (
     <Link to="/games" className={`${windowStyles.button} ${detail.back}`}>
-      ← {t({ es: "Volver a la lista", en: "" })}
+      ← {t({ es: "Volver a juegos", en: "Back to games" })}
     </Link>
   );
 

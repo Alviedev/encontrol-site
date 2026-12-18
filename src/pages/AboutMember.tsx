@@ -5,6 +5,7 @@ import { members } from "../data/team";
 import SocialIcons from "../components/SocialIcons";
 import { usePageMeta } from "../meta";
 import Window from "../components/Window";
+import { t } from "../i18n";
 
 const NOT_FOUND = "Miembro no encontrado";
 
@@ -23,7 +24,7 @@ function AboutMember() {
 
   const back = (
     <Link to="/about" className={`${windowStyles.button} ${detail.back}`}>
-      ← Volver a Nosotros
+      ← {t({ es: "Volver a Nosotros", en: "Back to Us" })}
     </Link>
   );
 

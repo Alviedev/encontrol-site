@@ -14,20 +14,24 @@ function NextMeetup() {
     : t({ es: "Aprox. ", en: "Around " }) +
       next.date.toLocaleDateString(locale, { month: "long", year: "numeric" });
 
+  // Counted in weeks, not days, so an estimated date doesn't read as a set one
+  const weeksLeft = Math.ceil(next.daysLeft / 7);
   const left =
-    next.daysLeft > 1
-      ? t({
-          es: `Faltan ~${next.daysLeft} días`,
-          en: `~${next.daysLeft} days left`,
-        })
-      : next.daysLeft === 1
+    next.daysLeft === 0 && next.exact
+      ? t({ es: "¡Es hoy!", en: "It's today!" })
+      : next.daysLeft === 1 && next.exact
         ? t({ es: "¡Es mañana!", en: "It's tomorrow!" })
-        : next.daysLeft === 0 && next.exact
-          ? t({ es: "¡Es hoy!", en: "It's today!" })
-          : t({
-              es: "¡Ya casi! Pendientes del Instagram",
-              en: "Any day now! Watch our Instagram",
-            });
+        : weeksLeft > 1
+          ? t({
+              es: `Faltan ~${weeksLeft} semanas`,
+              en: `~${weeksLeft} weeks left`,
+            })
+          : weeksLeft === 1
+            ? t({ es: "Falta ~1 semana", en: "~1 week left" })
+            : t({
+                es: "¡Ya casi! Pendientes del Instagram",
+                en: "Any day now! Watch our Instagram",
+              });
 
   return (
     <Window
