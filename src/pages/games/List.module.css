@@ -1,22 +1,14 @@
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.5rem;
-}
-
 .list {
   display: flex;
   flex-direction: column;
+  gap: 2rem;
 }
 
+/* Poster view: a wide window body, big cover on one side, details on the other */
 .card {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 35vh;
-  border-bottom: 2px solid var(--blue-accent);
-  padding: 4rem 0;
-  text-decoration: none;
-  color: inherit;
 }
 .card.reverse {
   direction: rtl;
@@ -41,23 +33,15 @@
   max-height: 100%;
   object-fit: contain;
   display: block;
-  border: 2px solid var(--blue-accent);
 }
 
 .info {
-  padding: 4rem;
+  padding: 2rem 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
   direction: ltr;
-}
-
-/* doubled to beat 98.css's and the page's own h2 styles */
-.info.info h2 {
-  font-size: 2rem;
-  padding-bottom: 0;
-  border-bottom: none;
 }
 
 .meta {
@@ -121,15 +105,6 @@
   color: var(--blue-accent);
 }
 
-.titleLink {
-  text-decoration: none;
-  color: inherit;
-}
-
-.titleLink:hover h2 {
-  color: var(--blue-accent);
-}
-
 .teamLogo {
   height: 60px;
   width: auto;
@@ -185,10 +160,6 @@
 
 .compact .imageWrap {
   padding: 0;
-  margin: 2px;
-  box-shadow:
-    -1px -1px 0 #808080,
-    1px 1px 0 #ffffff;
 }
 
 .compact .info {

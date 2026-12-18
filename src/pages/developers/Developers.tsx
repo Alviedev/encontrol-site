@@ -4,11 +4,17 @@ import styles from "./Developers.module.css";
 import SocialIcons from "../../components/SocialIcons";
 import { useState, useMemo } from "react";
 import ReportButton from "../../components/ReportButton";
-import SignupButton from "../../components/SignupButton";
+import SignupCard from "../../components/SignupCard";
 import ButtonGroup from "../../components/ButtonGroup";
 import DevLogo from "../../components/DevLogo";
 import Window from "../../components/Window";
-import { FaGamepad } from "react-icons/fa";
+import PageHeader, { HeaderControls } from "../../components/PageHeader";
+import SearchBox, {
+  matchesSearch,
+  NoResults,
+} from "../../components/SearchBox";
+import GameListBox from "../../components/GameListBox";
+import windowStyles from "../../components/Window.module.css";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
@@ -26,6 +32,7 @@ const randomOrder = [...developers].sort(() => Math.random() - 0.5);
 function Developers() {
   usePageMeta({ title: t(heading), description: t(intro) });
   const [sort, setSort] = useState<SortMode>("random");
+  const [query, setQuery] = useState("");
 
   const sorted = useMemo(() => {
     switch (sort) {
@@ -40,30 +47,41 @@ function Developers() {
         );
     }
   }, [sort]);
+  const shown = sorted.filter((dev) => matchesSearch(query, dev.name));
 
   return (
     <div>
-      <section className="intro">
-        <h1>{t(heading)}</h1>
+      <PageHeader title={t(heading)} aside={<SignupCard type="developer" />}>
         <p>{t(intro)}</p>
-        <p>
-          Para agregarte o tu equipo,{" "}
-          <SignupButton type="developer" label="llena este formulario" />
-        </p>
-        <ButtonGroup
-          label="Ordenar por:"
-          options={[
-            ["random", "Aleatorio"],
-            ["alpha", "Nombre"],
-            ["games", "Juegos"],
-          ]}
-          value={sort}
-          onChange={setSort}
-        />
-      </section>
+        <HeaderControls>
+          <ButtonGroup
+            label="Ordenar por:"
+            options={[
+              ["random", "Aleatorio"],
+              ["alpha", "Nombre"],
+              ["games", "Juegos"],
+            ]}
+            value={sort}
+            onChange={setSort}
+          />
+          <SearchBox
+            value={query}
+            onChange={setQuery}
+            placeholder={t({ es: "Nombre", en: "Name" })}
+          />
+        </HeaderControls>
+      </PageHeader>
 
+      {shown.length === 0 && (
+        <NoResults>
+          {t({
+            es: "Ningún desarrollador coincide con la búsqueda.",
+            en: "No developers match your search.",
+          })}
+        </NoResults>
+      )}
       <div className={styles.list}>
-        {sorted.map((dev) => {
+        {shown.map((dev) => {
           const devGames = gamesByDeveloper(dev.id);
 
           return (
@@ -74,7 +92,9 @@ function Developers() {
               titleAs="h2"
               bodyClassName={styles.card}
             >
-              <div className={styles.header}>
+              {/* Laid out like a 98 Properties sheet: icon and name, an etched line,
+                  label/value rows, the games list box, then the buttons */}
+              <div className={styles.identity}>
                 <Link
                   to={`/developers/${dev.id}`}
                   tabIndex={-1}
@@ -82,37 +102,27 @@ function Developers() {
                 >
                   <DevLogo dev={dev} className={styles.logo} />
                 </Link>
-                <SocialIcons links={dev.links} />
-                <div className={styles.report}>
-                  <ReportButton
-                    type="developer"
-                    name={dev.name}
-                    slug={dev.id}
-                  />
-                </div>
+                <span className={styles.name}>{dev.name}</span>
               </div>
-              {devGames.length > 0 && (
-                <div className={styles.gameList}>
-                  {devGames.map((g) => (
-                    <Link
-                      key={g.id}
-                      to={`/games/${g.id}`}
-                      className={styles.gameLink}
-                    >
-                      {g.iconUrl ? (
-                        <img
-                          src={g.iconUrl}
-                          alt=""
-                          className={styles.gameIcon}
-                        />
-                      ) : (
-                        <FaGamepad className={styles.gameIcon} />
-                      )}
-                      {g.title}
-                    </Link>
-                  ))}
-                </div>
+              <hr className={styles.separator} />
+              {Object.keys(dev.links).length > 0 && (
+                <dl className={styles.properties}>
+                  <dt>{t({ es: "Redes:", en: "Links:" })}</dt>
+                  <dd>
+                    <SocialIcons links={dev.links} />
+                  </dd>
+                </dl>
               )}
+              {devGames.length > 0 && <GameListBox games={devGames} compact />}
+              <div className={styles.buttons}>
+                <ReportButton type="developer" name={dev.name} slug={dev.id} />
+                <Link
+                  to={`/developers/${dev.id}`}
+                  className={windowStyles.button}
+                >
+                  {t({ es: "Abrir", en: "Open" })}
+                </Link>
+              </div>
             </Window>
           );
         })}

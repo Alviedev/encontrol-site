@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { FaDiscord, FaInstagram } from "react-icons/fa";
 import { FaBluesky } from "react-icons/fa6";
 import { BLUESKY_URL, DISCORD_INVITE, INSTAGRAM_URL } from "../data/socials";
 import { locale, t } from "../i18n";
-import { useDesktop } from "./Desktop";
+import { flyCaption, useDesktop } from "./Desktop";
 import { links } from "./Header";
 import Menu, { type MenuItem } from "./Menu";
 import styles from "./Taskbar.module.css";
@@ -84,14 +85,16 @@ function Taskbar() {
         {tasks.map(([id, w]) => (
           <button
             key={id}
+            data-task={id}
             className={styles.task}
-            onClick={() => {
-              setState(id, w.label, "normal");
-              requestAnimationFrame(() =>
-                document
-                  .getElementById(id)
-                  ?.scrollIntoView({ block: "center" }),
-              );
+            onClick={(e) => {
+              const from = e.currentTarget.getBoundingClientRect();
+              // render now, so the window is back in place to fly to
+              flushSync(() => setState(id, w.label, "normal"));
+              const win = document.getElementById(id);
+              win?.scrollIntoView({ block: "center", behavior: "instant" });
+              const bar = win?.querySelector(".title-bar");
+              if (bar) flyCaption(bar, from, bar.getBoundingClientRect());
             }}
           >
             {w.label}

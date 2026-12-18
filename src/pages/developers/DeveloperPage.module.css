@@ -10,10 +10,3 @@
   font-size: 4rem;
   color: silver;
 }
-
-.games {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 2rem;
-}

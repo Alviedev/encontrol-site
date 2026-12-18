@@ -10,6 +10,7 @@ import StoreIcons from "../../components/StoreIcons";
 import ReportButton from "../../components/ReportButton";
 import DevLogo from "../../components/DevLogo";
 import GameGrid from "../../components/GameGrid";
+import SectionHeader from "../../components/SectionHeader";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
@@ -56,14 +57,18 @@ function GamePage() {
       <Window
         title={game.title}
         titleAs="h1"
-        className={detail.window}
+        large
         bodyClassName={detail.body}
         status={[
           formatRelease(game.release),
           game.developers.map((dev) => dev.name).join(", "),
         ]}
       >
-        <img src={game.imageUrl} alt={game.title} className={detail.picture} />
+        <img
+          src={game.imageUrl}
+          alt={game.title}
+          className={`frame ${detail.picture}`}
+        />
         <div className={detail.info}>
           <p>{t(game.description)}</p>
           <fieldset>
@@ -110,7 +115,9 @@ function GamePage() {
 
       {relatedGames.length > 0 && (
         <section className={styles.related}>
-          <h2>{t({ es: "Más juegos de este desarrollador", en: "" })}</h2>
+          <SectionHeader
+            title={t({ es: "Más juegos de este desarrollador", en: "" })}
+          />
           <GameGrid games={relatedGames} />
         </section>
       )}

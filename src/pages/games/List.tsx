@@ -1,35 +1,23 @@
 import { useState, useMemo } from "react";
 import { getGames } from "../../data/catalog";
-import { type ReleaseDate, formatRelease } from "../../data/common";
+import { formatRelease, getReleaseOrder } from "../../data/common";
 import styles from "./List.module.css";
 import { Link } from "react-router-dom";
 import SocialIcons from "../../components/SocialIcons";
 import StoreIcons from "../../components/StoreIcons";
 import ReportButton from "../../components/ReportButton";
-import SignupButton from "../../components/SignupButton";
+import SignupCard from "../../components/SignupCard";
 import ButtonGroup from "../../components/ButtonGroup";
 import DevLogo from "../../components/DevLogo";
 import GameCover from "../../components/GameCover";
 import Window from "../../components/Window";
+import PageHeader, { HeaderControls } from "../../components/PageHeader";
+import SearchBox, {
+  matchesSearch,
+  NoResults,
+} from "../../components/SearchBox";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
-
-// Sortable "YYYY-MM-DD"-style key; vaguer releases sort after exact dates in the same period
-function getReleaseOrder(release: ReleaseDate): string {
-  switch (release.type) {
-    case "date":
-      return release.value;
-    case "quarter": {
-      const [q, year] = release.value.split(" ");
-      const endMonth = String(Number(q.slice(1)) * 3).padStart(2, "0");
-      return `${year}-${endMonth}-99`;
-    }
-    case "year":
-      return `${release.value}-99`;
-    case "tbd":
-      return "9999";
-  }
-}
 
 const heading = { es: "Juegos de la Comunidad", en: "Games by the community" };
 const intro = {
@@ -58,6 +46,7 @@ function List() {
   usePageMeta({ title: t(heading), description: t(intro) });
   const [sort, setSort] = useState<SortMode>("random");
   const [view, setViewState] = useState<ViewMode>(savedView);
+  const [query, setQuery] = useState("");
 
   function setView(mode: ViewMode) {
     setViewState(mode);
@@ -80,20 +69,16 @@ function List() {
         );
     }
   }, [sort]);
+  // by title or developer name
+  const shown = sorted.filter((game) =>
+    matchesSearch(query, game.title, ...game.developers.map((d) => d.name)),
+  );
 
   return (
     <div>
-      <section className="intro">
-        <h1>{t(heading)}</h1>
+      <PageHeader title={t(heading)} aside={<SignupCard type="game" />}>
         <p>{t(intro)}</p>
-        <p>
-          {t({ es: "Para agregar tu proyecto,", en: "To add your project," })}{" "}
-          <SignupButton
-            type="game"
-            label={t({ es: "llena este formulario", en: "fill out this form" })}
-          />
-        </p>
-        <div className={styles.controls}>
+        <HeaderControls>
           <ButtonGroup
             label={t({ es: "Ordenar por:", en: "Sort by:" })}
             options={[
@@ -113,13 +98,29 @@ function List() {
             value={view}
             onChange={setView}
           />
-        </div>
-      </section>
+          <SearchBox
+            value={query}
+            onChange={setQuery}
+            placeholder={t({
+              es: "Título o desarrollador",
+              en: "Title or developer",
+            })}
+          />
+        </HeaderControls>
+      </PageHeader>
 
       <div
         className={`${styles.list} ${view === "compact" ? styles.compact : ""}`}
       >
-        {sorted.map((game, index) => {
+        {shown.length === 0 && (
+          <NoResults>
+            {t({
+              es: "Ningún juego coincide con la búsqueda.",
+              en: "No games match your search.",
+            })}
+          </NoResults>
+        )}
+        {shown.map((game, index) => {
           const link = `/games/${game.id}`;
           const image = (
             <Link to={link} className={styles.imageWrap}>
@@ -129,7 +130,7 @@ function List() {
                 <img
                   src={game.imageUrl}
                   alt={game.title}
-                  className={styles.image}
+                  className={`frame ${styles.image}`}
                 />
               )}
             </Link>
@@ -164,31 +165,19 @@ function List() {
             </>
           );
 
-          // Compact: one window per game, the title in its title bar
-          return view === "compact" ? (
+          // One window per game, the title in its title bar. Poster view lays the
+          // body out wide, the big cover on alternating sides.
+          return (
             <Window
               key={game.id}
               title={<Link to={link}>{game.title}</Link>}
               label={game.title}
               titleAs="h2"
-              bodyClassName={styles.card}
+              bodyClassName={`${styles.card} ${view === "poster" && index % 2 !== 0 ? styles.reverse : ""}`}
             >
               {image}
               <div className={styles.info}>{details}</div>
             </Window>
-          ) : (
-            <div
-              key={game.id}
-              className={`${styles.card} ${index % 2 !== 0 ? styles.reverse : ""}`}
-            >
-              {image}
-              <div className={styles.info}>
-                <Link to={link} className={styles.titleLink}>
-                  <h2>{game.title}</h2>
-                </Link>
-                {details}
-              </div>
-            </div>
           );
         })}
       </div>

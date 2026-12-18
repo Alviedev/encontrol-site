@@ -1,0 +1,20 @@
+{
+  "com.tockusgames.bloppyfish": {
+    "iconUrl": "/games/googleplay/com.tockusgames.bloppyfish/icon.webp",
+    "capsuleUrl": "/games/googleplay/com.tockusgames.bloppyfish/cover.webp",
+    "screenshots": [
+      "/games/googleplay/com.tockusgames.bloppyfish/screenshot1.webp",
+      "/games/googleplay/com.tockusgames.bloppyfish/screenshot2.webp",
+      "/games/googleplay/com.tockusgames.bloppyfish/screenshot3.webp"
+    ]
+  },
+  "com.noxtdev.bionox": {
+    "iconUrl": "/games/googleplay/com.noxtdev.bionox/icon.webp",
+    "capsuleUrl": "/games/googleplay/com.noxtdev.bionox/cover.webp",
+    "screenshots": [
+      "/games/googleplay/com.noxtdev.bionox/screenshot1.webp",
+      "/games/googleplay/com.noxtdev.bionox/screenshot2.webp",
+      "/games/googleplay/com.noxtdev.bionox/screenshot3.webp"
+    ]
+  }
+}

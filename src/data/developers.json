@@ -301,5 +301,10 @@
     "links": {
       "steam": "https://store.steampowered.com/developer/EnnuiStudio"
     }
+  },
+  {
+    "id": "NostDev",
+    "name": "NostDev",
+    "links": {}
   }
 ]

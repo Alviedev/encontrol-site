@@ -15,15 +15,6 @@
   width: auto;
 }
 
-/* The page's name is in the title bar, so make that one a little bigger */
-.window.window :global(.title-bar) {
-  padding: 4px 3px 4px 6px;
-}
-
-.window.window :global(.title-bar-text) {
-  font-size: 22px;
-}
-
 .body {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

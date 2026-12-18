@@ -8,6 +8,10 @@
   text-align: center;
 }
 
-.container h1 {
-  font-size: 88px;
+.container > * {
+  width: min(100%, 480px);
+}
+
+.container a {
+  align-self: flex-start;
 }

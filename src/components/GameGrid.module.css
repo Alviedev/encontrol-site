@@ -18,12 +18,3 @@
   color: var(--blue-accent);
   text-decoration: none;
 }
-
-.cover {
-  border: 2px solid var(--blue-mid);
-  transition: border-color 0.2s;
-}
-
-.card:hover .cover {
-  border-color: var(--blue-accent);
-}

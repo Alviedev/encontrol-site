@@ -41,12 +41,12 @@ export type GameRecord = {
   clip?: GameClip;
 };
 
-// What the pages get: the record with its developers looked up and Steam/itch data applied
+// What the pages get: the record with its developers looked up and Steam/itch/Google Play data applied
 export type Game = Omit<GameRecord, "developerIds"> & {
   developers: Developer[];
   capsuleUrl?: string; // wide
-  iconUrl?: string; // small square, from Steam or itch
-  screenshots?: string[]; // from itch
+  iconUrl?: string; // small square, from Steam, itch or Google Play
+  screenshots?: string[]; // from itch or Google Play
 };
 
 // "YYYY-MM-DD" parsed as mexican date
@@ -62,6 +62,23 @@ export function formatDate(value: string): string {
     month: "long",
     day: "numeric",
   });
+}
+
+// Sortable "YYYY-MM-DD"-style key; vaguer releases sort after exact dates in the same period
+export function getReleaseOrder(release: ReleaseDate): string {
+  switch (release.type) {
+    case "date":
+      return release.value;
+    case "quarter": {
+      const [q, year] = release.value.split(" ");
+      const endMonth = String(Number(q.slice(1)) * 3).padStart(2, "0");
+      return `${year}-${endMonth}-99`;
+    }
+    case "year":
+      return `${release.value}-99`;
+    case "tbd":
+      return "9999";
+  }
 }
 
 export function formatRelease(release: ReleaseDate): string {

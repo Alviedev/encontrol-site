@@ -4,10 +4,6 @@
   gap: 2rem;
 }
 
-.team h2 {
-  margin-bottom: 1rem;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));

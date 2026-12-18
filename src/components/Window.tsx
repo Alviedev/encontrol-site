@@ -1,6 +1,12 @@
 import { useEffect, useId, type ElementType, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { t } from "../i18n";
-import { useDesktop, type WindowState } from "./Desktop";
+import {
+  flyCaption,
+  taskButton,
+  useDesktop,
+  type WindowState,
+} from "./Desktop";
 import styles from "./Window.module.css";
 
 // Old-desktop window, like the ones on the meetup posters. Frame, title bar, buttons and
@@ -12,6 +18,7 @@ function Window({
   titleAs: Title = "span",
   as: Tag = "div",
   stacked = false,
+  large = false,
   menu,
   onClose,
   className = "",
@@ -24,6 +31,7 @@ function Window({
   titleAs?: ElementType; // heading level, when the title is the heading of the box
   as?: ElementType;
   stacked?: boolean; // two more windows peeking out behind it
+  large?: boolean; // the page's own window: its name in a bigger title bar
   menu?: ReactNode; // menu bar under the title bar
   onClose?: () => void; // dialogs: only a close button, and it calls this
   className?: string;
@@ -40,7 +48,7 @@ function Window({
   return (
     <Tag
       id={id}
-      className={`window win98 ${styles.window} ${stacked ? styles.stacked : ""} ${styles[state] ?? ""} ${className}`}
+      className={`window win98 ${styles.window} ${stacked ? styles.stacked : ""} ${large ? styles.large : ""} ${styles[state] ?? ""} ${className}`}
     >
       <div className="title-bar">
         <Title className="title-bar-text">{title}</Title>
@@ -50,7 +58,14 @@ function Window({
               <button
                 className="minimize"
                 aria-label={t({ es: "Minimizar", en: "Minimize" })}
-                onClick={() => setState(id, label, "minimized")}
+                onClick={(e) => {
+                  const bar = e.currentTarget.closest(".title-bar")!;
+                  const from = bar.getBoundingClientRect();
+                  // render now, so the taskbar button is there to fly to
+                  flushSync(() => setState(id, label, "minimized"));
+                  const to = taskButton(id)?.getBoundingClientRect();
+                  if (to) flyCaption(bar, from, to);
+                }}
               />
               <button
                 className="maximize"

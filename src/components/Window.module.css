@@ -51,6 +51,16 @@
 }
 
 /* Window buttons at work */
+.large.large :global(.title-bar) {
+  padding: 4px 3px 4px 6px;
+}
+
+.large.large :global(.title-bar-text) {
+  font-size: 22px;
+  /* the bars' 14px line would cut the bigger letters (the text clips for the "…") */
+  line-height: 26px;
+}
+
 .minimized {
   display: none;
 }

@@ -4,6 +4,8 @@ import styles from "./About.module.css";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
 import Window from "../components/Window";
+import PageHeader from "../components/PageHeader";
+import SectionHeader from "../components/SectionHeader";
 
 const heading = { es: "Nosotros", en: "" };
 
@@ -11,9 +13,7 @@ function About() {
   usePageMeta({ title: t(heading) });
   return (
     <div>
-      <section className="intro">
-        <h1>{t(heading)}</h1>
-
+      <PageHeader title={t(heading)}>
         <h2>¿Dónde nace EnControl?</h2>
         <p>
           Nace cuando se hace la pregunta: “¿Cómo está el desarrollo de juegos
@@ -33,10 +33,10 @@ function About() {
           locales con referencias .Invitar a la participación de eventos Dar
           seguimiento a proyectos e iniciativas
         </p>
-      </section>
+      </PageHeader>
 
       <section className={styles.team}>
-        <h2>El Equipo</h2>
+        <SectionHeader title="El Equipo" />
         <div className={styles.grid}>
           {members.map((member) => (
             <Link

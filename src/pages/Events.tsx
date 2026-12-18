@@ -9,6 +9,8 @@ import {
 import styles from "./Events.module.css";
 import ButtonGroup from "../components/ButtonGroup";
 import Window from "../components/Window";
+import PageHeader from "../components/PageHeader";
+import SectionHeader from "../components/SectionHeader";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
 
@@ -69,11 +71,17 @@ function Events() {
 
   return (
     <div>
-      <h1>{t(heading)}</h1>
-      <p>{t(intro)}</p>
+      <PageHeader title={t(heading)}>
+        <p>{t(intro)}</p>
+      </PageHeader>
       <UpcomingEvents />
-      <section className={`intro ${styles.intro}`}>
-        <h2>¿Por qué asistir a eventos?</h2>
+      <Window
+        as="section"
+        title="¿Por qué asistir a eventos?"
+        titleAs="h2"
+        className={styles.why}
+        bodyClassName={styles.whyBody}
+      >
         <p>
           Puedes ganar exposición para ti, tu projecto/juego/portafolio. Haces
           networking. Encuentras recursos, herramientas, ayuda, feedback e
@@ -85,10 +93,10 @@ function Events() {
           herramientas abiertas para una experiencia lo más amigable y accesible
           posible.
         </p>
-      </section>
+      </Window>
 
       <section id={PAST_EVENTS_ID} className={styles.pastSection}>
-        <h2>Eventos Pasados</h2>
+        <SectionHeader title="Eventos Pasados" />
         <ButtonGroup
           label="Ordenar por:"
           options={[
@@ -116,7 +124,7 @@ function Events() {
                   <img
                     src={event.imageUrl}
                     alt={event.title}
-                    className={styles.cardImage}
+                    className={`frame ${styles.cardImage}`}
                   />
                 </div>
               )}

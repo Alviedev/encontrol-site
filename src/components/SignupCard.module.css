@@ -1,0 +1,26 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+/* Icon beside the question, like the message boxes of the time */
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.message p {
+  max-width: none;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: navy;
+}

@@ -1,5 +1,23 @@
-/* Sits inside a sentence ("To add your project, [fill out this form]") */
+/* The dialog's default button: the heavy black outline of the one Enter would press */
 .trigger {
-  margin-left: 0.5rem;
-  vertical-align: middle;
+  align-self: flex-end;
+  font-weight: 700;
+}
+
+.trigger.trigger {
+  box-shadow:
+    inset -2px -2px #0a0a0a,
+    inset 1px 1px #0a0a0a,
+    inset 2px 2px #ffffff,
+    inset -3px -3px grey,
+    inset 3px 3px #dfdfdf;
+}
+
+.trigger.trigger:active {
+  box-shadow:
+    inset 2px 2px #0a0a0a,
+    inset -1px -1px #0a0a0a,
+    inset -2px -2px #ffffff,
+    inset 3px 3px grey,
+    inset -3px -3px #dfdfdf;
 }

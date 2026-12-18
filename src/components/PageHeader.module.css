@@ -1,0 +1,40 @@
+.window {
+  margin-bottom: 2rem;
+}
+
+/* Header and its side window in a row; stacked on phones */
+.withAside {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .withAside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+/* Subheadings inside (About): the site's size, not 98.css's 2.5rem. Doubled to beat it. */
+.body.body h2 {
+  font-size: 22px;
+}
+
+.body p {
+  max-width: none;
+}

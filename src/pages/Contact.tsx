@@ -5,6 +5,7 @@ import { FaBluesky, FaDiscord } from "react-icons/fa6";
 import { t } from "../i18n";
 import { usePageMeta } from "../meta";
 import Window from "../components/Window";
+import PageHeader from "../components/PageHeader";
 
 const heading = { es: "Contacto", en: "" };
 
@@ -110,6 +111,14 @@ const CREDITS: Credit[] = [
         name: "Playwright",
         note: { es: "para armar el sitio", en: "to build the site" },
       },
+      {
+        href: "https://sharp.pixelplumbing.com",
+        name: "sharp",
+        note: {
+          es: "(Apache 2.0), para comprimir imágenes",
+          en: "(Apache 2.0), to compress images",
+        },
+      },
     ],
   },
 ];
@@ -118,10 +127,9 @@ function Contact() {
   usePageMeta({ title: t(heading) });
   return (
     <div>
-      <section className={styles.intro}>
-        <h1>{t(heading)}</h1>
+      <PageHeader title={t(heading)}>
         <p>Entremos en contacto! Estamos presentes en los siguientes medios:</p>
-      </section>
+      </PageHeader>
 
       <div className={styles.grid}>
         <Window

@@ -1,9 +1,8 @@
 .pastSection {
   scroll-margin-top: 5rem;
-}
-
-.pastSection h2 {
-  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
@@ -67,11 +66,13 @@
   align-self: center;
 }
 
+/* Framed (.frame); the frame's 16px sit outside these limits */
 .cardImage {
   display: block;
+  box-sizing: content-box;
   width: auto;
   height: auto;
-  max-width: min(100%, 300px);
+  max-width: min(100% - 16px, 300px);
   max-height: 500px;
 }
 
@@ -107,6 +108,14 @@
   }
 }
 
-.intro {
-  padding-top: 2rem;
+.why {
+  margin-top: 2rem;
+}
+
+.whyBody {
+  padding: 1rem 1.25rem;
+}
+
+.whyBody p {
+  max-width: none;
 }

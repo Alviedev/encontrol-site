@@ -1,9 +1,10 @@
 import { useParams, Link } from "react-router-dom";
-import styles from "./games/GamePage.module.css";
-import { FaArrowLeft } from "react-icons/fa";
+import detail from "./Detail.module.css";
+import windowStyles from "../components/Window.module.css";
 import { members } from "../data/team";
 import SocialIcons from "../components/SocialIcons";
 import { usePageMeta } from "../meta";
+import Window from "../components/Window";
 
 const NOT_FOUND = "Miembro no encontrado";
 
@@ -20,35 +21,42 @@ function AboutMember() {
       : { title: NOT_FOUND, noindex: true },
   );
 
+  const back = (
+    <Link to="/about" className={`${windowStyles.button} ${detail.back}`}>
+      ← Volver a Nosotros
+    </Link>
+  );
+
   if (!member) {
     return (
-      <div className={styles.notFound}>
+      <div className={detail.notFound}>
         <h1>{NOT_FOUND}</h1>
-        <Link to="/about" className={styles.back}>
-          <FaArrowLeft /> Volver a Nosotros
-        </Link>
+        {back}
       </div>
     );
   }
 
   return (
-    <div className={styles.container}>
-      <Link to="/about" className={styles.back}>
-        <FaArrowLeft /> Volver a Nosotros
-      </Link>
+    <div className={detail.container}>
+      {back}
 
-      <div className={styles.hero}>
-        <img src={member.image} alt={member.name} className={styles.image} />
-        <div className={styles.heroInfo}>
-          <h1>{member.name}</h1>
+      <Window
+        title={member.name}
+        titleAs="h1"
+        large
+        bodyClassName={detail.body}
+      >
+        <img src={member.image} alt={member.name} className={`frame ${detail.picture}`} />
+        <div className={detail.info}>
           <p>{member.description}</p>
-
-          <div className={styles.section}>
-            <h3>Links:</h3>
-            {member.links && <SocialIcons links={member.links} />}
-          </div>
+          {member.links && (
+            <fieldset>
+              <legend>Links</legend>
+              <SocialIcons links={member.links} />
+            </fieldset>
+          )}
         </div>
-      </div>
+      </Window>
     </div>
   );
 }

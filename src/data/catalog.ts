@@ -7,6 +7,7 @@ import { storeIcons } from "../components/StoreIcons";
 import developerData from "./developers.json";
 import gameData from "./games.json";
 import { withBlueskyAvatar } from "./bluesky";
+import { withGooglePlay } from "./googleplay";
 import { withItch } from "./itch";
 import { withSteam } from "./steam";
 
@@ -51,7 +52,7 @@ const games: Game[] = gameRecords.map(({ developerIds, ...record }) => {
     check(dev, `game "${record.id}" lists unknown developer "${id}"`);
     return dev;
   });
-  return withSteam(withItch({ ...record, developers: gameDevs }));
+  return withSteam(withItch(withGooglePlay({ ...record, developers: gameDevs })));
 });
 const gamesById = new Map(games.map((g) => [g.id, g]));
 

@@ -4,15 +4,17 @@
   gap: 1.5rem;
 }
 
-/* Logo + links on top (report flag on the right), games below */
+/* A 98 Properties sheet: everything stacked, buttons at the bottom of the window */
 .card {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  height: 100%;
   padding: 1rem;
+  font: var(--font-ui);
 }
 
-.header {
+.identity {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -21,8 +23,8 @@
 /* Used for both the image and the initial-letter default */
 .logo {
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   image-rendering: pixelated;
   background-color: var(--blue-mid);
@@ -34,45 +36,43 @@
   color: var(--blue-accent);
 }
 
-.report {
-  margin-left: auto;
-  align-self: flex-start;
+.name {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-/* Capped at about six games so prolific devs don't stretch their whole row; the rest scroll */
-.gameList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  border-top: 1px solid var(--blue-mid);
-  padding-top: 0.6rem;
-  max-height: 12.5rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-color: #808080 #dfdfdf;
+/* Etched line: dark over light */
+.separator {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid grey;
+  border-bottom: 1px solid #ffffff;
 }
 
-/* One game per line icon + title */
-.gameLink {
+/* Label / value rows */
+.properties {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.properties dt {
+  color: #222222;
+}
+
+.properties dd {
+  margin: 0;
+}
+
+/* Report flag on the left, Open on the right, like a dialog's buttons */
+.buttons {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.2rem 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.gameLink:hover {
-  color: var(--white);
-  text-decoration: none;
-}
-
-/* Steam/itch icon or gamepad */
-.gameIcon {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  object-fit: cover;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.25rem;
 }

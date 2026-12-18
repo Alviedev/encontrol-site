@@ -1,3 +1,8 @@
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+}
+
 .cover {
   position: relative;
   overflow: hidden;
@@ -38,7 +43,7 @@
 .split .image {
   width: auto;
   max-width: 75%;
-  border-right: 2px solid var(--blue-accent);
+  border-right: 2px solid silver;
 }
 
 .screenshots {

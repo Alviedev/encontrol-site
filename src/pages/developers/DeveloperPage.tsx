@@ -7,7 +7,7 @@ import Window from "../../components/Window";
 import SocialIcons from "../../components/SocialIcons";
 import ReportButton from "../../components/ReportButton";
 import DevLogo from "../../components/DevLogo";
-import GameGrid from "../../components/GameGrid";
+import GameListBox from "../../components/GameListBox";
 import { t } from "../../i18n";
 import { usePageMeta } from "../../meta";
 
@@ -46,7 +46,7 @@ function DeveloperPage() {
       <Window
         title={dev.name}
         titleAs="h1"
-        className={detail.window}
+        large
         bodyClassName={detail.body}
         status={[
           devGames.length === 1
@@ -61,16 +61,17 @@ function DeveloperPage() {
         <div className={detail.info}>
           {dev.bio && <p>{dev.bio}</p>}
           <SocialIcons links={dev.links} />
+          {devGames.length > 0 && (
+            <fieldset>
+              <legend>
+                {t({ es: "Juegos", en: "Games" })} ({devGames.length})
+              </legend>
+              <GameListBox games={devGames} />
+            </fieldset>
+          )}
           <ReportButton type="developer" name={dev.name} slug={dev.id} />
         </div>
       </Window>
-
-      {devGames.length > 0 && (
-        <section className={styles.games}>
-          <h2>{t({ es: "Juegos", en: "Games" })}</h2>
-          <GameGrid games={devGames} />
-        </section>
-      )}
     </div>
   );
 }
